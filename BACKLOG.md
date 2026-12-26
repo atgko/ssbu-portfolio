@@ -44,7 +44,7 @@ For Athavan to review (list updated 2026-12-26, after the redesign was built).
 
 - [ ] **Pick a Melee direction.** Mockups are ready in `design/mockups/melee.html`: three home menus (A Original, B Widescreen, C Dial), the Projects page in the Melee frame, and three switches plus a reduced-motion version. Recommended: A with "Carry over". _Raised by Athavan, 2026-12-26._
 - [ ] **Build the chosen direction.** Same content, links and keys in both modes. Things the mockups taught us:
-  - Draw the Melee menu once in the background after loading. Without that, the first switch froze for about 600 ms in Chrome; with it, 80 to 150 ms.
+  - Draw the Melee menu once in the background after loading. Without that, the first switch froze for about 600 ms in Chrome; with it, 80 to 200 ms.
   - Fade the music from one theme to the other instead of cutting it. `audioManager` cuts it today.
   - Say how to get back ("Press L, R, A, Space") for a few seconds after switching.
 - [ ] **Fix: the code can open a page by accident.** If a menu tile has keyboard focus, the Space at the end of L, R, A, Space switches to Melee and also opens that tile. Confirmed on the current build.
