@@ -9,6 +9,7 @@
 
 [data-screen='about'] { --main: #cf2a1f; --deep: #4a0c0a; --tint: #ffe5e0; }
 [data-screen='projects'] { --main: #17823a; --deep: #0a3f1b; --tint: #dff5e4; }
+[data-screen='blog'] { --main: #2468e0; --deep: #0b2350; --tint: #e2ecff; }
 [data-screen='resume'] { --main: #c41e69; --deep: #4a0a2a; --tint: #ffe3ee; }
 [data-screen='contact'] { --main: #e8870c; --deep: #45230a; --tint: #fff0d6; --on-main: #000000; }
 

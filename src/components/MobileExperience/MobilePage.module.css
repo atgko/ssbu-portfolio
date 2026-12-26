@@ -1,42 +1,85 @@
-/* Shared by the swipe pages that follow the desktop screens */
 .page {
-  flex-shrink: 0;
-  width: 100%;
-  height: 100svh;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: var(--tint);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 50px minmax(0, 1fr);
+  background: #000000;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.page :where(h2, h3) {
+/* Low priority, so any class can set its own spacing */
+:where(.page) :is(h1, h2) {
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 0.95;
   letter-spacing: 0;
+  text-wrap: balance;
 }
 
-:where(.page) :where(p, ul, dl, dd) {
+:where(.page) :is(p, dl, dd) {
   margin: 0;
-  padding: 0;
 }
 
 :where(.page) ul {
+  margin: 0;
   padding: 0;
   line-height: inherit;
   list-style: none;
 }
 
-/* The right side leaves room for the page dots */
-.content {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 1.4rem 2.9rem 2.5rem 1.25rem;
+.back {
+  height: 50px;
+  padding: 0 46px 0 16px;
+  border: 0;
+  background: var(--main);
+  color: var(--on-main);
+  font: 700 1.5rem/1 var(--ssbu-font-display);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
 }
 
-.heading {
-  font-size: 2.6rem;
+.back span {
+  margin-right: 10px;
+}
+
+.page .back:focus-visible {
+  outline: 3px solid var(--on-main);
+  outline-offset: -6px;
+}
+
+/* Cancels the site-wide column that `main` gets on desktop */
+.scroll {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--main);
+}
+
+[data-screen='resume'] .scroll {
+  background: var(--tint);
+}
+
+[data-screen='blog'] .scroll {
+  background:
+    radial-gradient(
+      circle at 82% 88%,
+      transparent 60px,
+      rgba(255, 255, 255, 0.14) 61px 64px,
+      transparent 65px 120px,
+      rgba(255, 255, 255, 0.14) 121px 124px,
+      transparent 125px 190px,
+      rgba(255, 255, 255, 0.14) 191px 194px,
+      transparent 195px
+    ),
+    var(--main);
+}
+
+.content {
+  height: 100%;
 }

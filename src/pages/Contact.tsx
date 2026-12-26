@@ -1,39 +1,8 @@
-import { useEffect, useState } from 'react'
-import { audioManager } from '../audio/audioManager.ts'
+import { CopyEmail } from '../components/CopyEmail/CopyEmail.tsx'
 import { Icon } from '../components/Icon/Icon.tsx'
 import { ScreenFrame } from '../components/ScreenFrame/ScreenFrame.tsx'
-import { EMAIL, LINKS, PREFERRED_RULES } from '../data/profile.ts'
+import { LINKS, PREFERRED_RULES } from '../data/profile.ts'
 import styles from './Contact.module.css'
-
-const COPIED_MS = 2500
-
-/** For visitors whose computer has no mail app, where the Email button does nothing. */
-function CopyEmail() {
-  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
-  const label = { idle: 'Copy address', copied: 'Copied', failed: `Copy it here: ${EMAIL}` }[status]
-
-  useEffect(() => {
-    if (status !== 'copied') return
-    const timer = window.setTimeout(() => setStatus('idle'), COPIED_MS)
-    return () => window.clearTimeout(timer)
-  }, [status])
-
-  async function copy() {
-    audioManager.playEffect('forward')
-    try {
-      await navigator.clipboard.writeText(EMAIL)
-      setStatus('copied')
-    } catch {
-      setStatus('failed')
-    }
-  }
-
-  return (
-    <button type="button" className={`btn ${styles.copy}`} onClick={copy} aria-live="polite">
-      {label}
-    </button>
-  )
-}
 
 export function Contact() {
   return (
@@ -77,7 +46,9 @@ export function Contact() {
               </a>
             ))}
           </div>
-          <CopyEmail />
+          <div className={styles.copy}>
+            <CopyEmail />
+          </div>
         </section>
       </div>
     </ScreenFrame>

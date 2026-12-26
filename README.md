@@ -46,9 +46,8 @@ The result is a portfolio that shows personality and technical execution at the 
 | 🎮 **Fighter Profile** | About page as a move set — four strengths, each backed by a real result |
 | 👻 **Spirit Collection** | All projects in one grid; pick one to see what it does, my role, and its status |
 | 🗂 **Vault** | Resume on one sheet — one line per job until you open it, with a downloadable PDF |
-| 🌐 **Matchmaking Lobby** | Contact page with my preferred rules, four ways to reach me, and a short message form |
-| 📱 **Mobile Unlock Sequence** | Mobile-first experience with a character unlock animation and swipe navigation |
-| 💡 **Idle Swipe Hint** | First-time mobile visitors get a one-time animated finger prompt |
+| 🌐 **Matchmaking Lobby** | Contact page with my preferred rules, one large Email button, a copy-address button, LinkedIn and GitHub |
+| 📱 **Pocket Menu** | On phones, the Smash menu stands upright and each tile grows into its page |
 | 🔗 **athavan.gg** | Custom `.gg` domain — a nod to the game that inspired it |
 
 ---
@@ -59,13 +58,13 @@ The desktop layout doesn't translate to mobile — and rather than force it, the
 
 Mobile visitors get:
 
-1. **Unlock sequence** — silhouette of the fighter, tap to reveal, white flash transition
-2. **Vertical swipe navigation** — TikTok-style full-screen pages, one per section
-3. **Project grid** — all projects on one page; tap one to open its details
-4. **Dot navigation** — top-right corner, tappable to jump directly to any page
-5. **One-time swipe hint** — animated finger prompt appears after 5 seconds of idle on first visit, never again
+1. **Unlock sequence** — "New challenger approaching", tap to unlock, white flash
+2. **The menu, upright** — the same five tiles as the desktop menu, with my photo on About
+3. **Tiles that grow into pages** — and shrink back when you return; the phone's back button works too
+4. **Stage-select projects** — thumbnails stay under your thumb while the details change above
+5. **A real address for every page** — a link to one page skips the intro
 
-sessionStorage tracks unlock and hint state so repeat visitors skip the intro.
+sessionStorage remembers the unlock, so the intro plays once per visit.
 
 ---
 
@@ -189,7 +188,7 @@ These were deliberate choices — not limitations:
 
 **Phase 1 — Desktop (Complete)** All six pages, SSBU-faithful UI, Vercel deploy, custom domain
 
-**Phase 2 — Mobile (Complete)** Unlock sequence, swipe navigation, dot nav, idle hint, sessionStorage state
+**Phase 2 — Mobile (Complete)** Unlock sequence, upright menu, tiles that grow into pages
 
 **Phase 3 — Build Story page (Complete)** Behind-the-scenes page documenting the inspiration, process, and tech decisions
 

@@ -1,111 +1,14 @@
 .container {
-  display: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000000;
 }
-
-@media (max-width: 960px) {
-  .container {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    overflow: hidden;
-    background: var(--ssbu-bg-primary);
-    touch-action: none;
-  }
-}
-
-/* ── Page track ─────────────────────────────────────────────────── */
-
-.track {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  transition: transform 300ms ease-out;
-  will-change: transform;
-}
-
-/* ── Flash overlay ──────────────────────────────────────────────── */
 
 .flashOverlay {
   position: fixed;
   inset: 0;
+  z-index: 2;
   background: #ffffff;
-  z-index: 10001;
   pointer-events: none;
-}
-
-/* ── Dot navigation ─────────────────────────────────────────────── */
-
-.dots {
-  position: fixed;
-  top: 50%;
-  right: 10px;
-  transform: translateY(-50%);
-  z-index: 1002;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 6px;
-  border-radius: 12px;
-  /* Black, so the dots show on every page color */
-  background: #000000;
-  pointer-events: auto;
-}
-
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #8a8a9c;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  transition: width 200ms ease, height 200ms ease, background 200ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.dotActive {
-  width: 10px;
-  height: 10px;
-  background: var(--ssbu-gold);
-}
-
-/* ── Idle swipe hint ────────────────────────────────────────────── */
-
-@keyframes hintFade {
-  0%   { opacity: 0; }
-  15%  { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-.swipeHint {
-  position: fixed;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1001;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: hintFade 1.8s ease-in-out 2 forwards;
-}
-
-@keyframes fingerRise {
-  0%   { transform: translateY(0);     opacity: 1; }
-  45%  { transform: translateY(-20px); opacity: 0.5; }
-  55%  { transform: translateY(-20px); opacity: 0; }
-  56%  { transform: translateY(0);     opacity: 0; }
-  75%  { transform: translateY(0);     opacity: 0; }
-  100% { transform: translateY(0);     opacity: 1; }
-}
-
-.swipeEmoji {
-  font-size: 2rem;
-  line-height: 1;
-  animation: fingerRise 1.4s ease-in-out infinite;
 }

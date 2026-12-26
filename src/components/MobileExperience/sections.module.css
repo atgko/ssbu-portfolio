@@ -1,0 +1,338 @@
+.pad {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 22px 20px 34px;
+}
+
+/* ─── About ───────────────────────────────────────────────────────── */
+
+.about {
+  min-height: 100%;
+  background: var(--main);
+  color: #ffffff;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: min(100vw, max(56svh, 340px));
+  object-fit: cover;
+  object-position: 50% 12%;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 64px), 0 100%);
+}
+
+.about .pad {
+  position: relative;
+  margin-top: -76px;
+}
+
+.about h1 {
+  max-width: 5em;
+  font-size: clamp(3.4rem, 17.5vw, 5.4rem);
+  line-height: 0.82;
+  text-shadow: 3px 3px 0 var(--deep);
+}
+
+.lead {
+  margin: 18px 0 20px;
+  font-size: 1.2rem;
+}
+
+.move {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 14px 18px;
+  border: 0;
+  background: var(--deep);
+  color: #ffffff;
+  font: inherit;
+  text-align: left;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+}
+
+.move strong {
+  display: block;
+  font: 700 1.55rem/1 var(--ssbu-font-display);
+}
+
+.move span {
+  display: block;
+  padding: 8px 14px 2px 0;
+}
+
+.move em {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 1.3rem/1.1 var(--ssbu-font-display);
+}
+
+.move[aria-expanded='true'] {
+  background: var(--pick);
+  color: #000000;
+}
+
+/* ─── Projects ────────────────────────────────────────────────────── */
+
+.projects {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--main);
+  color: #ffffff;
+}
+
+.shot {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: min(54vw, 25svh);
+  min-height: 130px;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%);
+}
+
+.shot img,
+.stages img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.shot b {
+  font: 700 6.5rem/1 var(--ssbu-font-display);
+}
+
+.projects .pad {
+  position: relative;
+  flex: 1;
+  margin-top: 2px;
+  padding-top: 0;
+  padding-bottom: 16px;
+}
+
+.projects h1 {
+  font-size: 3.4rem;
+  text-shadow: 3px 3px 0 var(--deep);
+}
+
+.description {
+  margin: 10px 0 8px;
+}
+
+.fact {
+  font: 700 1.2rem/1.2 var(--ssbu-font-display);
+}
+
+.builtWith {
+  margin: 2px 0 14px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Stays under the thumb while the text scrolls */
+.stages {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
+  background: #000000;
+}
+
+.stages button {
+  position: relative;
+  height: clamp(54px, 10.5svh, 96px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  color: #ffffff;
+}
+
+.stages b {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 100%;
+  font: 700 2.4rem/1 var(--ssbu-font-display);
+}
+
+.stages span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 4px 7px 3px;
+  background: rgba(0, 0, 0, 0.85);
+  font: 700 1rem/1 var(--ssbu-font-display);
+  text-align: left;
+}
+
+.stages [aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--pick);
+}
+
+.stages [aria-pressed='true'] span {
+  background: var(--pick);
+  color: #000000;
+}
+
+/* A short, wide screen has no room to keep the tray in view */
+@media (max-height: 520px) {
+  .stages {
+    position: static;
+  }
+}
+
+/* ─── Blog ────────────────────────────────────────────────────────── */
+
+.blog {
+  color: #ffffff;
+}
+
+.blog h1,
+.resume h1,
+.contact h1 {
+  font-size: clamp(3.1rem, 14.5vw, 4.4rem);
+}
+
+.blog article {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 4px solid #ffffff;
+}
+
+.blog h2 {
+  margin: 8px 0 10px;
+  font-size: 2.1rem;
+}
+
+.blog a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.when {
+  color: var(--pick);
+  font: 700 1.2rem/1 var(--ssbu-font-display);
+}
+
+/* ─── Resume ──────────────────────────────────────────────────────── */
+
+.resume > :global(.btn) {
+  width: 100%;
+  min-height: 50px;
+  justify-content: center;
+  margin: 16px 0 20px;
+}
+
+.job {
+  border-top: 4px solid var(--main);
+}
+
+.job summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 12px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.job summary::-webkit-details-marker {
+  display: none;
+}
+
+.job summary::after {
+  content: '+';
+  grid-area: 1 / 2;
+  font: 700 1.9rem/0.8 var(--ssbu-font-display);
+}
+
+.job[open] summary::after {
+  content: '−';
+}
+
+.job summary span {
+  grid-column: 1 / -1;
+}
+
+.resume h2 {
+  font-size: 1.55rem;
+}
+
+.job ul {
+  padding-bottom: 12px;
+}
+
+.job li {
+  margin-bottom: 8px;
+  padding-left: 14px;
+  border-left: 4px solid var(--main);
+}
+
+.resume > h2 {
+  margin: 24px 0 6px;
+}
+
+.resume > ul li {
+  margin-bottom: 4px;
+}
+
+/* ─── Contact ─────────────────────────────────────────────────────── */
+
+.contact {
+  color: #000000;
+}
+
+.mail {
+  position: relative;
+  display: block;
+  /* Reaches both edges of the screen, whatever the column width */
+  width: 100vw;
+  margin: 20px 0 14px calc(50% - 50vw);
+  padding: 34px 20px 50px max(20px, calc(50vw - 320px));
+  background: var(--deep);
+  color: #ffffff;
+  clip-path: polygon(0 26px, 100% 0, 100% calc(100% - 26px), 0 100%);
+}
+
+.mail b {
+  display: block;
+  color: var(--pick);
+  font: 700 3.6rem/0.9 var(--ssbu-font-display);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0 26px;
+}
+
+.contact :global(.btn) {
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+}
+
+.contact dl div {
+  padding: 12px 0;
+  border-top: 3px solid rgba(0, 0, 0, 0.3);
+}
+
+.contact dd {
+  font: 700 1.7rem/1.05 var(--ssbu-font-display);
+}

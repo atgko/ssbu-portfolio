@@ -8,8 +8,10 @@ import { Resume } from '../pages/Resume.tsx'
 import { Contact } from '../pages/Contact.tsx'
 import { BuildStory } from '../pages/BuildStory.tsx'
 import { NotFound } from '../pages/NotFound.tsx'
+import { useMediaQuery } from '../hooks/useMediaQuery.ts'
 import { useSecretCombo } from '../hooks/useSecretCombo.ts'
 import { ThemeContext } from '../theme/ThemeContext.ts'
+import { DESKTOP_QUERY } from '../theme/timing.ts'
 import { useThemeSwitch } from '../theme/useThemeSwitch.ts'
 import { audioManager } from '../audio/audioManager.ts'
 import { MobileExperience } from './MobileExperience/MobileExperience.tsx'
@@ -18,10 +20,8 @@ import styles from './Portfolio.module.css'
 /** These show the switch message in their own help line, on desktop. */
 const HELP_LINE_PAGES = ['/', '/about', '/projects', '/resume', '/contact']
 
-export function Portfolio() {
+function DesktopExperience() {
   const { pathname } = useLocation()
-  // The blog reads normally on phones; every other page is replaced by the swipe version.
-  const hasMobileVersion = !pathname.startsWith('/blog')
   const { theme, notice, toggle } = useThemeSwitch()
   const hasHelpLine = HELP_LINE_PAGES.includes(pathname)
 
@@ -33,7 +33,6 @@ export function Portfolio() {
 
   return (
     <ThemeContext value={state}>
-      {hasMobileVersion && <MobileExperience />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -51,4 +50,8 @@ export function Portfolio() {
       </div>
     </ThemeContext>
   )
+}
+
+export function Portfolio() {
+  return useMediaQuery(DESKTOP_QUERY) ? <DesktopExperience /> : <MobileExperience />
 }

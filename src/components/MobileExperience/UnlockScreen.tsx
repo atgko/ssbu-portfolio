@@ -6,12 +6,12 @@ interface Props {
 
 export function UnlockScreen({ onTap }: Props) {
   return (
-    <div className={styles.screen} onClick={onTap}>
-      <div className={styles.burst} aria-hidden="true" />
-      <div className={styles.glow} aria-hidden="true" />
-      <div className={styles.star} aria-hidden="true" />
-      <p className={styles.challenger}>NEW CHALLENGER APPROACHING</p>
-      <p className={styles.tapHint}>TAP TO UNLOCK</p>
-    </div>
+    <button type="button" className={styles.screen} onClick={onTap}>
+      <span className={styles.burst} aria-hidden="true" />
+      <span className={styles.glow} aria-hidden="true" />
+      <span className={styles.star} aria-hidden="true" />
+      <span className={styles.challenger}>NEW CHALLENGER APPROACHING</span>
+      <span className={styles.tapHint}>TAP TO UNLOCK</span>
+    </button>
   )
 }

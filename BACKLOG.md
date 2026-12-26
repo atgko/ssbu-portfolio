@@ -39,9 +39,10 @@ For Athavan to review (list updated 2026-12-26, after the redesign was built).
 - [ ] **Build Story page** also has the older look, and its version history stops in May 2026.
 - [ ] **Pictures for Pull-Timing and PocketBeane.** Both show a plain "P".
 
-### Mobile redesign
+### Mobile
 
-- [ ] **Pick a mobile direction.** Three live mockups in `design/mockups/mobile.html`: A Pocket menu, B Fighter select, C Slices. Recommended: A. _Raised by Athavan, 2026-12-26: the current version feels generated and thin next to the desktop site._
+- [ ] **Try it on a real phone.** Checked at five sizes in Chrome only. On an iPhone, look at the edges of the screen and the back swipe.
+- [ ] **New share picture.** `public/og-preview.png` still shows the old menu, with Skills instead of Blog. It is used for link previews and on the "This site" project.
 
 ### Melee mode
 
@@ -92,6 +93,8 @@ Source: "Portfolio Site Backlog: Pull-Timing article", 2026-12-22, based on the 
 - [x] **Projects**: all six in one grid, with plain facts. Power, level, sort and filter are gone. Chalk replaces the "Coming Soon" capstone. _Files: `Projects.tsx`, `src/data/projects.ts`._
 - [x] **Resume**: one sheet, one line per job until opened. A short Tools line was added to the mockup's layout. _Files: `Resume.tsx`, `src/data/resume.ts`._
 - [x] **Contact**: a large Email button, a copy-address button, LinkedIn and GitHub. No form. Rules are now Looking for, Working from and Would move to. _File: `Contact.tsx`._
+- [x] **Mobile rebuilt** from mockup A, Pocket menu: the Ultimate menu stood upright, with tiles that grow into pages. Each page has its own address, the phone's back button works, and a link to one page skips the intro. It is silent and always in the Ultimate look. Phones no longer load the desktop pages underneath. _Files: `MobileExperience/`, `MenuArt.tsx`, `CopyEmail/`._
+- [x] **Resume**: the latest job starts open, on desktop and mobile, to show that jobs expand.
 - [x] **After-images fixed** when returning to the main menu and when switching between Ultimate and Melee.
 - [x] **Music tries again** on the next key or click if the browser refuses to start it.
 - [x] **About**: new photo (#275, cropped only), and four strengths with real results in place of the self-rated stat bars. _Files: `About.tsx`, `src/data/profile.ts`._

@@ -1,0 +1,4 @@
+.copy:hover {
+  background: var(--deep);
+  color: #ffffff;
+}

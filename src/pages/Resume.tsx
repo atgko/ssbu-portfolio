@@ -12,9 +12,9 @@ import {
 } from '../data/resume.ts'
 import styles from './Resume.module.css'
 
-function Job({ job }: { job: ExperienceItem }) {
+function Job({ job, isOpen }: { job: ExperienceItem; isOpen: boolean }) {
   return (
-    <details className={styles.job}>
+    <details className={styles.job} open={isOpen}>
       <summary onClick={() => audioManager.playEffect('forward')}>
         <h2>
           {job.title}, {job.org}
@@ -61,8 +61,9 @@ export function Resume() {
           <p>{TOOLS}</p>
         </aside>
         <section aria-label="Experience">
-          {EXPERIENCE.map((job) => (
-            <Job key={job.id} job={job} />
+          {/* The latest job starts open, to show that they all do */}
+          {EXPERIENCE.map((job, i) => (
+            <Job key={job.id} job={job} isOpen={i === 0} />
           ))}
         </section>
       </div>

@@ -164,7 +164,3 @@
   font-size: clamp(1.4rem, 2.2vw, 2.5rem);
 }
 
-.copy:hover {
-  background: var(--deep);
-  color: #ffffff;
-}
