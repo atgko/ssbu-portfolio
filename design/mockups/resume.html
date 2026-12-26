@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Resume mockups</title><link rel="stylesheet" href="mock.css">
+<style>
+/* A: vault */
+.a-stage{display:grid;grid-template-columns:520px 1fr;gap:34px;padding:30px 40px}
+.vault{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:2fr 1.15fr 1.15fr;gap:14px}
+.vault .slab{display:grid;place-items:center;text-align:center;font:700 32px/1 var(--display)}.vault .slab>span{display:grid;justify-items:center;gap:10px}.vault svg{font-size:46px}
+.vault .slab:first-child{grid-column:1/-1;font-size:54px}.vault .slab:first-child svg{font-size:84px}.vault .get{background:var(--pick);border-color:var(--pick);color:#000}.vault .get:hover{border-color:#000}
+.a-panel{background:var(--paper);border-radius:28px 6px 28px 6px;padding:30px 36px;overflow:auto;min-height:0}
+.a-panel h1{font-size:50px;margin-bottom:12px}.row{display:grid;grid-template-columns:128px 1fr;gap:4px 20px;padding:13px 0;border-top:2px solid var(--ink)}.row time{font:700 20px/1.3 var(--display);color:var(--main)}.row h3{font-size:25px}.row p{font-size:17px}
+/* B: one sheet */
+.b-stage{background:var(--tint);overflow:auto}
+.sheet{display:grid;grid-template-columns:300px minmax(0,740px);gap:64px;justify-content:center;padding:44px 40px 70px}
+.sheet aside{position:sticky;top:44px;align-self:start}.sheet aside h1{font-size:62px;margin-bottom:14px}.sheet aside p{margin-bottom:20px}.sheet aside h2{font-size:24px;margin:22px 0 5px}.sheet aside li{font-size:17px}
+.job{border-top:4px solid var(--main)}.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:15px 0 14px}.job summary::-webkit-details-marker{display:none}
+.job h3{font-size:31px}.job time{font:700 20px/1.5 var(--display);color:var(--main)}.job .won{grid-column:1/-1;font-size:18px}.job summary:hover h3{color:var(--main)}.job ul{padding:0 0 18px 20px;list-style:disc}.job li{margin-bottom:5px}
+/* C: route */
+.c-stage{display:grid;grid-template-rows:200px 1fr}
+.route{display:grid;grid-template-columns:repeat(8,1fr);align-items:end;padding:0 40px;position:relative;background:var(--deep);color:#fff}
+.route:before{content:'';position:absolute;left:40px;right:40px;bottom:49px;height:8px;background:var(--main)}
+.stop{position:relative;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding-bottom:32px;text-align:center}
+.stop b{max-width:112px;font:700 21px/1.05 var(--display)}.stop i{width:42px;height:42px;border:6px solid var(--deep);background:#fff;transform:rotate(45deg);border-radius:6px}.stop[aria-pressed=true] i{background:var(--pick);scale:1.35}.stop[aria-pressed=true] b{color:var(--pick)}
+.stop span{position:absolute;bottom:4px;font-size:16px}
+.c-card{display:grid;grid-template-columns:34% 1fr;gap:50px;align-items:center;color:#fff;padding:20px 60px}.c-card h1{font-size:62px}.c-card .w{font:700 26px/1.2 var(--display);margin-top:12px}.c-card li{font-size:23px;line-height:1.35;padding:14px 0;border-top:2px solid rgba(255,255,255,.55)}.c-card li:first-child{border:0}
+</style><body class="resume"><script src="mock.js"></script><script>
+const J=[
+{t:'Scrum Master',o:'TD Bank Group',y:'2024 – 2026',w:'Four teams, releases 25% faster.',d:['Took over four agile teams and cut release cycle time by 25%.','Ran quarterly planning for 40+ stakeholders and met over 90% of commitments.','Planned 2–3 production releases a quarter.']},
+{t:'Project Manager',o:'TD Bank Group',y:'2022 – 2024',w:'A $4M upgrade, on time and on budget.',d:['Delivered a $4M upgrade of four wealth data systems on time and on budget.','Led a $3M security fix that closed ahead of its deadline despite a vendor delay.','Held budget forecasts to 95%+ accuracy.']},
+{t:'Project Analyst',o:'TD Bank Group',y:'2019 – 2022',w:'Finances for a $20M+ portfolio.',d:['Ran financial planning for 12 data projects worth $20M+.','Onboarded, trained and mentored three new analysts.']},
+{t:'Project Coordinator',o:'RBC',y:'2017 – 2019',w:'Kept 3 teams and 80 people on schedule.',d:['Tracked forecasts and milestones for 80 people across 3 teams.','Designed an intake process that cut last-minute requests.']}]
+const TA={t:'Teaching Assistant',o:'University of Utah',y:'2026',w:'Project management, Python and product courses.',d:['Support graduate courses in project management, Python and product management.','Give students structured feedback on how they plan and deliver projects.']}
+const E=[{t:'M.S. Information Systems',o:'University of Utah',y:'2026',d:['David Eccles School of Business, Salt Lake City.']},{t:'Project Management certificate',o:'Humber College',y:'2017',d:['Ontario Graduate Certificate, full time, Toronto.']},{t:'B.Sc. Computer Science and Statistics',o:'University of Toronto',y:'2016',d:['Honors degree, Toronto.']}]
+const C=['Project Management Professional (PMP)','Certified Scrum Product Owner','SAFe 6 Scrum Master','Lean Six Sigma Green Belt']
+const K=[['Runs projects','Scheduling, budgets, risk, change control, vendors'],['Works in','Jira, Confluence, MS Project, Power Automate'],['Builds with','Python, SQL, Claude API, Tableau']]
+const row=x=>`<div class="row"><time>${x.y}</time><div><h3>${x.t}</h3><p>${x.o}${x.w?'. '+x.w:''}</p></div></div>`
+const S={Experience:['work',[TA,...J].map(row).join(''),'Eight years of delivery at TD and RBC.'],Education:['school',E.map(row).join(''),'Two degrees and a project management certificate.'],Certifications:['medal',C.map(c=>`<div class="row" style="grid-template-columns:1fr"><h3>${c}</h3></div>`).join(''),'Four current certifications.'],Skills:['tool',K.map(k=>`<div class="row"><time>${k[0]}</time><p style="font-size:20px">${k[1]}</p></div>`).join(''),'What I use day to day.']}
+const R=[E[2],E[1],...[...J].reverse(),TA,E[0]].map((x,i)=>({...x,short:['Toronto','Humber','RBC','TD analyst','TD project manager','TD Scrum Master','Teaching','Utah M.S.'][i],yr:x.y.slice(0,4)}))
+setup('Resume',[
+{id:'a',name:'Vault',foot:'',html:`<div class="vault">${Object.entries(S).map(([k,v])=>`<button class="slab"><span>${icon(v[0])}${k}</span></button>`).join('')}</div><div class="a-panel" tabindex="0"></div>`,
+ run:r=>{$('.vault',r).insertAdjacentHTML('beforeend',`<a class="slab get" href="#"><span>${icon('down')}Download PDF</span></a>`);picker(r,'.vault button',i=>{const k=Object.keys(S)[i];$('.a-panel',r).innerHTML=`<h1>${k}</h1>${S[k][1]}`;$('.foot',r).textContent=S[k][2]})}},
+{id:'b',name:'One sheet',foot:'Select a job to see more about it.',html:`<div class="sheet"><aside><h1>Athavan Elangko</h1><p>More than eight years delivering technology and data projects at two of Canada’s largest banks. Now also building with AI.</p><a class="btn" href="#">${icon('down')}Download PDF</a><h2>Education</h2><ul>${E.map(e=>`<li>${e.t}, ${e.y}</li>`).join('')}</ul><h2>Certifications</h2><ul>${C.map(c=>`<li>${c}</li>`).join('')}</ul></aside><div>${[TA,...J].map((j,i)=>`<details class="job"${i==2?' open':''}><summary><h3>${j.t}, ${j.o}</h3><time>${j.y}</time><span class="won">${j.w}</span></summary><ul>${j.d.map(d=>`<li>${d}</li>`).join('')}</ul></details>`).join('')}</div></div>`},
+{id:'c',name:'Route',foot:'',html:`<div class="route">${R.map(x=>`<button class="stop"><b>${x.short}</b><i></i><span>${x.yr}</span></button>`).join('')}</div><div class="c-card"></div>`,
+ run:r=>{picker(r,'.stop',i=>{const x=R[i];$('.c-card',r).innerHTML=`<div><h1>${x.t}</h1><p class="w">${x.o}<br>${x.y}</p></div><ul>${x.d.map(d=>`<li>${d}</li>`).join('')}</ul>`;$('.foot',r).textContent=`Stop ${i+1} of ${R.length}. Use the arrow keys to move along the route.`});$$('.stop',r)[4].click()}}])
+</script></body></html>

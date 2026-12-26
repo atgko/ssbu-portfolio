@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>About mockups</title><link rel="stylesheet" href="mock.css">
+<style>
+.sel{position:absolute;background:var(--pick);color:#000;font:700 24px/1 var(--display);padding:9px 20px 8px;border-radius:8px 3px 8px 3px}
+/* A: fighter select */
+.a-stage{background:var(--main);color:#fff}
+.a-pic{position:absolute;left:0;top:0;bottom:0;width:47%;clip-path:polygon(0 0,100% 0,calc(100% - 70px) 100%,0 100%);background:var(--pick)}.a-pic img{width:calc(100% - 9px);height:100%;object-fit:cover;object-position:50% 75%;clip-path:polygon(0 0,100% 0,calc(100% - 70px) 100%,0 100%)}.a-pic .sel{left:34px;bottom:28px}
+.a-txt{position:absolute;left:49%;right:60px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:22px}.a-txt h1{font-size:128px;letter-spacing:-.02em}.a-txt .role{font:700 30px/1.15 var(--display)}.a-txt .bio{font-size:21px;max-width:44ch}
+.a-txt dl{display:grid;gap:10px}.a-txt dl div{display:grid;grid-template-columns:140px 1fr;background:var(--deep);padding:12px 20px;border-radius:12px 3px 12px 3px;align-items:center}.a-txt dd{font:700 24px/1.15 var(--display)}
+/* B: challenger */
+.b-stage{background:#000}.b-pic{position:absolute;inset:0 0 0 38%;clip-path:polygon(120px 0,100% 0,100% 100%,0 100%)}.b-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.b-band{position:absolute;left:0;bottom:70px;width:68%;background:var(--main);color:#fff;padding:28px 110px 30px 48px;clip-path:polygon(0 0,100% 0,calc(100% - 60px) 100%,0 100%)}.b-band h1{font-size:104px;letter-spacing:-.02em}.b-band p{font:700 30px/1.2 var(--display);margin-top:8px}
+.b-txt{position:absolute;left:48px;top:48px;width:31%;color:#fff;font-size:23px;line-height:1.45}.b-pic .sel{right:30px;top:26px}
+/* C: moves */
+.c-stage{display:grid;grid-template-columns:330px 1fr;background:var(--tint)}
+.c-pic{position:relative;background:var(--main);min-height:0}.c-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 72%}.c-pic .sel{left:24px;bottom:22px}
+.c-txt{padding:34px 54px 26px 48px;display:grid;grid-template-rows:auto auto 1fr;gap:20px;min-height:0}.c-txt h1{font-size:72px}.c-txt>p{font-size:20px;max-width:62ch}
+.moves{display:grid;grid-template-columns:270px 1fr;gap:22px;min-height:0}.moves ul{display:grid;gap:10px}.moves .slab{width:100%;height:100%;padding:0 20px;font:700 27px/1 var(--display)}.moves .slab span{display:block}
+.proof{background:var(--main);color:#fff;border-radius:28px 6px 28px 6px;padding:30px 38px;display:flex;flex-direction:column;justify-content:center;gap:14px}.proof h2{font-size:50px;line-height:1.02}.proof p{font-size:20px;max-width:48ch}
+</style><body class="about"><script src="mock.js"></script><script>
+const pic='<img src="../../src/assets/personal/fighter.jpg" alt="Athavan">',sel='<span class="sel">Selected</span>'
+const M=[['Deliver on time','A $4M upgrade, on time and on budget.','Four wealth data systems at TD, delivered in agile sprints.'],['Stay calm under pressure','Closed a $3M security fix ahead of its deadline.','The vendor slipped, so I rebuilt the plan and tracked the work every week until it was done.'],['Bring people along','40+ stakeholders, over 90% of commitments met.','Quarterly planning across four teams, with every dependency followed to an answer.'],['Build it myself','A working AI agent for Paxel.','Written in Python with the Claude API, then demoed to their Chief Product Officer.']]
+setup('About',[
+{id:'a',name:'Fighter select',foot:'Photo is a placeholder until the new one is chosen.',html:`<div class="a-pic">${pic}${sel}</div><div class="a-txt"><h1>Athavan</h1><p class="role">Product and technical program manager</p><p class="bio">I like taking something ambiguous and shaping it into something that works. Lately that means using AI tools to get ideas built faster.</p><dl><div><dt>Education</dt><dd>M.S. Information Systems, University of Utah</dd></div><div><dt>Experience</dt><dd>8+ years in banking and fintech</dd></div></dl></div>`},
+{id:'b',name:'Challenger',foot:'8+ years in banking and fintech. M.S. Information Systems, University of Utah.',html:`<div class="b-pic">${pic}${sel}</div><p class="b-txt">I like taking something ambiguous and shaping it into something that works. Lately that means using AI tools to get ideas built faster.</p><div class="b-band"><h1>Athavan Elangko</h1><p>Product and technical program manager</p></div>`},
+{id:'c',name:'Move set',foot:'8+ years in banking and fintech. M.S. Information Systems, University of Utah.',html:`<div class="c-pic">${pic}${sel}</div><div class="c-txt"><h1>Athavan Elangko</h1><p>Product and technical program manager. I like taking something ambiguous and shaping it into something that works.</p><div class="moves"><ul>${M.map(m=>`<li><button class="slab"><span>${m[0]}</span></button></li>`).join('')}</ul><div class="proof" aria-live="polite"></div></div></div>`,
+ run:r=>picker(r,'.moves .slab',i=>{$('.proof',r).innerHTML=`<h2>${M[i][1]}</h2><p>${M[i][2]}</p>`})}])
+</script></body></html>

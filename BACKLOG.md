@@ -11,10 +11,12 @@ Format per item: short title, what to change, source / when it was raised. Use c
 Everything here is waiting on Athavan. Nothing else is blocked by these.
 
 - [ ] **New About photo.** The file has not been chosen yet. It replaces `src/assets/personal/fighter.jpg` (used by the About page and the mobile fighter page).
-- [ ] **Pick a direction for each redesign.** Mockups for Projects, Resume, Contact and About are in `design/mockups/`. See "Redesigns" below.
+- [ ] **Pick a direction for each redesign.** Open `design/mockups/index.html`; there are three options each for Projects, Resume, Contact and About. See "Redesigns" below.
 - [ ] **Confirm resume facts.** Make Salt Lake and AZ-900 are on the site but not in the new base resume. Keep or drop them?
 - [ ] **Confirm project facts.** Capstone still says "Coming Soon / TBD" although the degree finished in December 2026. PocketBeane says "In Progress" but the project note says it is parked. Signal is described as using "pharma sales call transcripts" on the site and "user-interview transcripts" in the resume. MoMentum (People's Choice Award, Hack for Humanity) is in the resume but not on the site.
 - [ ] **Job title.** The site says "Product Manager · Technical Program Manager"; the new resume leads with "Technical project manager".
+- [ ] **Article title.** "Pull timing: when should the starter come out?" is a working title.
+- [ ] **Two readings to check.** The Resume page now uses shorter bullets written from the base resume, and the public PDF is the December 15 version, which includes your phone number (the old one did too).
 - [ ] **Analytics tool.** Needed before the Pull-Timing article launches. Vercel Web Analytics needs a paid plan for custom events, so check the plan or choose another tool.
 - [ ] **Pull-Timing model outputs.** Results file format with sample data, the decisions to feature, and the final headline.
 
@@ -32,6 +34,7 @@ Tools: Impeccable, Hallmark, unslop-anything and Anthropic's frontend-design ski
 - [ ] **About.** Rethink the page, keeping the "Selected" tag and an unfiltered photo.
 - [ ] **Blog.** Look and feel can follow once the directions above are chosen.
 - [ ] **Mobile pages** follow the chosen directions.
+- [ ] **Self-rated numbers.** The About stat bars and the project "power" and "level" numbers have nothing behind them. The mockups leave them out; confirm that is fine.
 - [ ] **Score each finished page** with `/unslop-anything review` before it ships.
 
 ### Pull-Timing article (`/pull-timing`)
@@ -40,17 +43,7 @@ Source: "Portfolio Site Backlog: Pull-Timing article", 2026-12-22, based on the 
 
 **Reaching the article**
 
-- [ ] **Let phones open the article.** `MobileExperience` covers every route at 960px and below. Skip it on `/pull-timing`. _Done when: opening it directly on a phone shows the article and it scrolls normally._
-- [ ] **Add the route.** _Done when: opening and refreshing the URL directly both work._
-- [ ] **Give the article its own share preview** in the served HTML. _Done when: a test share on LinkedIn and Reddit shows the article's title and chart._
-- [ ] **Load the article separately** from the rest of the site.
-
-**Reading the article**
-
-- [ ] **A calm reading layout**: 65 to 75 character column, comfortable line height, strong contrast, and a way for charts to go wider.
-- [ ] **No music or sound on this page.**
-- [ ] **Decide how much Smash styling carries over.** Suggestion: site fonts and gold accent in the header and footer, plain body, no Nintendo artwork.
-- [ ] **A way back and onward**: portfolio, GitHub repo and contact links.
+- [ ] **Finish the share preview.** The page already serves its own title and description. Still needed: the headline chart as the share image, removing "noindex" (happens by itself when `published` is set in `src/data/posts.ts`), and a test share on LinkedIn and Reddit. _Done when: both show the article's title and chart._
 
 **Charts and interactive parts** (blocked on the results file)
 
@@ -73,7 +66,7 @@ Source: "Portfolio Site Backlog: Pull-Timing article", 2026-12-22, based on the 
 
 **Should have**
 
-- [ ] **Project card.** Pull-Timing as "In Progress", then "Shipped" with a link at launch. The link may need a new field. _File: `src/data/projects.ts`._
+- [ ] **Project card at launch.** The card is in the list as "In Progress". At launch, change it to "Shipped" and link the article, which needs a new field. _File: `src/data/projects.ts`._
 - [ ] **PocketBeane status** (see "Needs your input").
 - [ ] **Headline chart as an image** for Reddit and LinkedIn, also used as the share image.
 
@@ -83,15 +76,6 @@ Source: "Portfolio Site Backlog: Pull-Timing article", 2026-12-22, based on the 
 - [ ] Reader results: how guesses compared with managers and the model
 - [ ] Short screen-recorded walkthrough
 - [ ] Second edition after the next completed season
-
-### Site changes (2026-12-26)
-
-- [ ] **Fonts visibly change on first load.** Not by design: fonts come from Google after the page is drawn, so the splash title shrinks from 1033px to 840px wide at a 1440px window.
-- [ ] **Sound on/off button.** Speaker icon; muted shows a red slash. Remembers the choice.
-- [ ] **Skills becomes Blog.** Flat list, newest first, each entry with month, type, title and a short summary; posts are their own pages. Modeled on how justinmillheim.com/blog works, not how it looks. Old `/skills` links go to `/blog`.
-- [ ] **About wording and photo.** "Universe" to "Education", "Series" to "Experience"; remove the effects over the photo, keep the "Selected" tag.
-- [ ] **Contact wording.** "Available Jan 2027" to "Available"; rules become Looking for, Location, Remote and Relocation in plain words.
-- [ ] **Resume facts from the new base resume.** The site has RBC as December 2019 to April 2022 (should be December 2017 to April 2019) and TD as ongoing (ended January 2026). Replace the PDF too.
 
 ### Housekeeping
 
@@ -104,6 +88,21 @@ Source: "Portfolio Site Backlog: Pull-Timing article", 2026-12-22, based on the 
 ---
 
 ## Done
+
+### 2026-12-26: Blog, article route, sound and plain wording (branch `feat/site-revamp`, not live yet)
+
+- [x] **Fonts no longer change size on first load.** They came from Google after the page was drawn; now they are served from the site and preloaded. The splash title measures 840px from the first frame. _Files: `src/styles/fonts.css`, `index.html`._
+- [x] **Sound on/off button** on every desktop page, including the splash screen. Muted shows a red cross, and the choice is remembered. _Files: `SoundToggle/`, `audioManager.ts`, `tests/audioManager.test.ts`._
+- [x] **Skills replaced by Blog**, on desktop and mobile. `/skills` goes to `/blog`. Unpublished posts are listed as "In progress" with no link. _Files: `Blog.tsx`, `src/data/posts.ts`._
+- [x] **`/pull-timing` page**: opens and scrolls on phones, works on refresh, loads without the portfolio's code or sounds, never plays music, has a 65 to 75 character column with room for wide charts, plain styling with gold accents, and links to the portfolio, GitHub, LinkedIn and email. The article's repo link appears once it is added. _Files: `ArticleLayout`, `PullTiming.tsx`, `vite.config.ts`, `vercel.json`._
+- [x] **About**: "Education" and "Experience" labels, photo effects removed, "Selected" tag kept.
+- [x] **Contact**: "Available", and preferred rules in plain words.
+- [x] **Resume facts corrected** from the December 15 base resume, with shorter bullets, one shared data file and the new PDF. Humber College and the teaching assistant role added; mobile now shows experience. _File: `src/data/resume.ts`._
+- [x] **Mobile swipes scroll tall pages first**, then change page.
+- [x] **Pull-Timing project card** added as "In Progress".
+- [x] **Redesign mockups**: 12 options in `design/mockups/`.
+
+---
 
 ### 2026-05-11 — Round 6 (experience timeline + meta audit)
 

@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Projects mockups</title><link rel="stylesheet" href="mock.css">
+<style>
+.art{background:var(--c);display:grid;place-items:center;overflow:hidden;color:#fff}.art img{width:100%;height:100%;object-fit:cover;object-position:left top}.art b{font:700 var(--l,120px)/1 var(--display)}
+.state{font-weight:600}
+/* A: collection */
+.a-stage{display:grid;grid-template-columns:44% 1fr;background:var(--paper)}
+.a-left{background:var(--main);color:#fff;padding:30px 60px 24px 36px;clip-path:polygon(0 0,100% 0,calc(100% - 38px) 100%,0 100%);display:flex;flex-direction:column;gap:16px;min-height:0}
+.a-left .art{height:46%;flex:none;border:6px solid var(--deep);border-radius:14px 4px 14px 4px}.a-left h1{font-size:58px}.a-left p{max-width:46ch}
+.a-left dl{display:flex;gap:34px}.a-left dt{font-size:16px;opacity:.9}.a-left dd{font:700 23px/1.2 var(--display)}
+.a-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:18px;padding:30px 34px 30px 16px;min-height:0}
+.a-grid button{display:flex;flex-direction:column;border:6px solid var(--ink);border-radius:12px 3px 12px 3px;background:var(--ink);color:#fff;overflow:hidden;min-height:0}
+.a-grid button[aria-pressed=true]{border-color:var(--pick);background:var(--pick);color:#000;box-shadow:0 0 0 4px #000}
+.a-grid .art{flex:1;min-height:0;--l:90px}.a-grid span{padding:9px 12px 7px;font:700 24px/1 var(--display)}
+/* B: stage select */
+.b-stage{background:#000}.b-pic-in{position:absolute;left:calc(49% - 79px);right:0;top:0;bottom:148px}.b-bg{position:absolute;inset:0;--l:560px}.b-bg.art img{padding-left:66px;background:#0d1f14}
+.b-info{position:absolute;left:0;top:0;bottom:148px;width:49%;padding:46px 90px 30px 46px;background:var(--main);color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 78px) 100%,0 100%);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.b-info h1{font-size:92px;letter-spacing:-.01em}.b-info p{font-size:20px;max-width:40ch}
+.b-strip{position:absolute;inset:auto 0 0;height:148px;background:#000;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:16px 34px}
+.b-strip button{position:relative;border:5px solid #444;transform:skewX(-8deg);overflow:hidden;border-radius:6px}.b-strip button[aria-pressed=true]{border-color:var(--pick)}
+.b-strip .art{position:absolute;inset:0;transform:skewX(8deg) scale(1.2);--l:70px}.b-strip span{position:absolute;inset:auto 0 0;padding:5px 12px;background:#000;color:#fff;font:700 19px/1.1 var(--display)}
+/* C: results */
+.c-stage{display:flex;gap:12px;padding:22px 46px 22px;background:var(--tint)}
+.c-stage>button,.c-stage>div{position:relative}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;background:var(--deep);color:#fff;transform:skewX(-3deg);border:6px solid var(--deep);border-radius:12px 3px 12px 3px;overflow:hidden;transition:flex-grow .32s cubic-bezier(.2,.9,.2,1);cursor:pointer}
+.col[aria-pressed=true]{flex-grow:5.2;border-color:var(--pick);cursor:default}.col .art{height:55%;flex:none;border-bottom:6px solid var(--c)}
+.col h2{font-size:18.5px;padding:14px 12px 0}.col[aria-pressed=true] h2{font-size:52px}
+.col .state{padding:6px 12px;font-size:16px}.col .more{display:none;padding:4px 18px 0;gap:14px;flex-direction:column}.col[aria-pressed=true] .more{display:flex}.col[aria-pressed=true] .state{display:none}
+.col .more p{max-width:58ch}
+</style><body class="projects"><script src="mock.js"></script><script>
+const P=[
+{n:'Wayfound',s:'Finished',r:'Product lead',img:'Wayfound-preview.png',c:'#1b4b8f',k:'Conversational AI, live weather, trail data',d:'Tell it what kind of weekend you want. It checks trails, weather and light, then gives you one plan instead of twenty options.',go:'Open Wayfound',gh:1},
+{n:'Signal',s:'Finished',r:'AI engineer',img:'signalbypaxel.png',c:'#5b2a86',k:'Python, Claude API, Streamlit',d:'Upload call transcripts, get a ranked list of what to act on this week. Built and handed over to Paxel in two days.',go:'Open Signal'},
+{n:'Pull-Timing',s:'In progress',r:'Solo',c:'#14507a',k:'Statcast pitch data, statistical modeling',d:'Did the manager wait too long to change pitchers? A model that estimates how many batters early or late each call was, and says when it was too close to tell.'},
+{n:'PocketBeane',s:'In progress',r:'Solo',c:'#146b2e',k:'Claude API, Next.js',d:'An assistant general manager for fantasy drafts. It looks for players the rest of the room is undervaluing.',gh:1},
+{n:'This site',s:'Finished',r:'Solo',img:'og-preview.png',c:'#a32018',k:'React, TypeScript, Vite',d:'A portfolio that works like the Super Smash Bros. Ultimate menu, down to the sounds.',go:'Read how it was built',gh:1},
+{n:'Capstone',s:'Details needed',r:'M.S. project',c:'#4b4656',k:'To be added',d:'The final project for the M.S. in Information Systems. This entry still needs its real description.'}]
+const art=(p,x='')=>`<div class="art ${x}" style="--c:${p.c}">${p.img?`<img src="../../public/${p.img}" alt="">`:`<b>${p.n[0]}</b>`}</div>`
+const links=p=>`<div class="btns">${p.go?`<a class="btn" href="#">${p.go}</a>`:''}${p.gh?`<a class="btn alt" href="#">See the code</a>`:''}</div>`
+const facts=p=>`<dl><div><dt>My role</dt><dd>${p.r}</dd></div><div><dt>Status</dt><dd>${p.s}</dd></div></dl>`
+setup('Projects',[
+{id:'a',name:'Collection',foot:'',html:`<div class="a-left"></div><div class="a-grid">${P.map(p=>`<button>${art(p)}<span>${p.n}</span></button>`).join('')}</div>`,
+ run:r=>picker(r,'.a-grid button',i=>{const p=P[i];$('.a-left',r).innerHTML=`${art(p)}<h1>${p.n}</h1><p>${p.d}</p>${facts(p)}${links(p)}`;$('.foot',r).textContent='Built with: '+p.k})},
+{id:'b',name:'Stage select',foot:'',html:`<div class="b-pic"></div><div class="b-info"></div><div class="b-strip">${P.map(p=>`<button>${art(p)}<span>${p.n}</span></button>`).join('')}</div>`,
+ run:r=>picker(r,'.b-strip button',i=>{const p=P[i];$('.b-pic',r).innerHTML=`<div class="b-pic-in" style="background:${p.c}">${art(p,'b-bg')}</div>`;$('.b-info',r).innerHTML=`<h1>${p.n}</h1><p>${p.d}</p>${links(p)}`;$('.foot',r).textContent=`${p.r}. ${p.s}. ${p.k}.`})},
+{id:'c',name:'Results',foot:'Pick a column to open it.',html:P.map(p=>`<div class="col" role="button" tabindex="0" style="--c:${p.c}">${art(p)}<h2>${p.n}</h2><p class="state">${p.s}</p><div class="more"><p>${p.d}</p>${links(p)}</div></div>`).join(''),
+ run:r=>picker(r,'.col',i=>{const p=P[i];$('.foot',r).textContent=`${p.r}. ${p.s}. ${p.k}.`})}])
+</script></body></html>

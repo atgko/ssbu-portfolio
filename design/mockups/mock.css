@@ -1,0 +1,48 @@
+/* Shared look for the redesign mockups. Fonts and pictures come from the real site. */
+@import '../../src/styles/fonts.css';
+
+:root {
+  --ink: #15101a;
+  --paper: #fffdf8;
+  --pick: #ffe600;
+  --display: 'Rajdhani', sans-serif;
+  --body: 'Exo 2', sans-serif;
+}
+.projects { --main: #17823a; --deep: #0a3f1b; --tint: #dff5e4; }
+.resume   { --main: #c41e69; --deep: #4a0a2a; --tint: #ffe3ee; }
+.contact  { --main: #e8870c; --deep: #45230a; --tint: #fff0d6; }
+.about    { --main: #cf2a1f; --deep: #4a0c0a; --tint: #ffe5e0; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #000; color: var(--ink); font: 500 18px/1.5 var(--body); overflow: hidden; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; text-wrap: balance; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; text-align: left; padding: 0; }
+a { color: inherit; }
+img { display: block; }
+svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 4px solid var(--pick); outline-offset: 3px; }
+
+.option { display: none; position: fixed; inset: 0; grid-template-rows: 52px minmax(0, 1fr) 58px; }
+.option.on { display: grid; }
+.top { display: flex; align-items: stretch; justify-content: space-between; background: #000; color: #fff; }
+.back { display: flex; align-items: center; gap: 12px; padding: 0 44px 0 22px; background: var(--main); color: #fff; font: 700 24px/1 var(--display); text-decoration: none; clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%); }
+.top .snd { display: grid; place-items: center; width: 58px; font-size: 24px; }
+.foot { display: grid; place-items: center; background: #000; color: #fff; font-size: 19px; padding: 0 30px; text-align: center; }
+.stage { position: relative; overflow: hidden; min-height: 0; background: var(--main); }
+
+/* Slanted game button: yellow edge when picked */
+.slab { position: relative; display: block; background: var(--deep); color: #fff; border: 6px solid var(--deep); border-radius: 14px 4px 14px 4px; transform: skewX(-6deg); text-decoration: none; transition: border-color .12s, background .12s; }
+.slab > * { transform: skewX(6deg); }
+.slab:hover, .slab[aria-pressed='true'], .slab[aria-selected='true'] { border-color: var(--pick); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 11px 22px; background: var(--pick); color: #000; font: 700 21px/1.1 var(--display); text-decoration: none; border-radius: 10px 3px 10px 3px; }
+.btn.alt { background: #000; color: #fff; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Mockup switcher, not part of the design */
+.switch { position: fixed; z-index: 50; left: 50%; top: 5px; translate: -50% 0; display: flex; gap: 4px; padding: 3px; background: #fff; border-radius: 8px; font: 600 14px/1 var(--body); }
+.switch button, .switch a { padding: 9px 11px; border-radius: 5px; color: #111; text-decoration: none; }
+.switch button[aria-pressed='true'] { background: #111; color: #fff; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
