@@ -12,16 +12,25 @@
 [data-screen='resume'] { --main: #c41e69; --deep: #4a0a2a; --tint: #ffe3ee; }
 [data-screen='contact'] { --main: #e8870c; --deep: #45230a; --tint: #fff0d6; --on-main: #000000; }
 
-/* Melee mode turns every screen the same navy, like the home menu */
+/* Melee mode: dark screens inside a metal frame in the section's own color */
 [data-theme='melee'] [data-screen] {
-  --ink: #e6f4ff;
-  --paper: #041830;
-  --pick: #ffd200;
-  --main: #0b3a7a;
-  --deep: #020c1e;
-  --tint: #06203f;
+  --line: #6f8dff;
+  --main: color-mix(in srgb, var(--line) 30%, #05061a);
+  --deep: #171104;
+  --tint: #0a0b26;
+  --paper: #0a0b26;
+  --ink: #eef0ff;
+  --pick: #ffe11f;
   --on-main: #ffffff;
+  --gold: #d9a326;
+  --glass: linear-gradient(100deg, rgba(31, 127, 147, 0.69), rgba(31, 127, 147, 0.19));
+  --focus: #ffffff;
 }
+
+[data-theme='melee'] [data-screen='about'] { --line: #ff7868; }
+[data-theme='melee'] [data-screen='projects'] { --line: #4fc06c; }
+[data-theme='melee'] [data-screen='resume'] { --line: #ff74b1; }
+[data-theme='melee'] [data-screen='contact'] { --line: #ffad38; }
 
 /* Slanted game button: yellow edge when picked */
 .slab {
@@ -96,6 +105,35 @@ button.slab:hover,
   }
 }
 
-[data-theme='melee'] [data-screen] {
-  --focus: #ffffff;
+/* Gold bars with cut corners, solid yellow when picked */
+[data-theme='melee'] .slab {
+  border: 4px solid var(--gold);
+  border-radius: 0;
+  color: #ffd66a;
+  transform: none;
+  transition: none;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+
+[data-theme='melee'] .slab > * {
+  transform: none;
+}
+
+[data-theme='melee'] :is(a.slab:hover, button.slab:hover, .slab[aria-pressed='true']) {
+  border-color: var(--pick);
+  background: var(--pick);
+  color: #000000;
+}
+
+[data-theme='melee'] [data-screen] .slab:focus-visible {
+  outline-offset: -9px;
+}
+
+[data-theme='melee'] [data-screen] .slab:is(:hover, [aria-pressed='true']):focus-visible {
+  outline-color: #000000;
+}
+
+[data-theme='melee'] .btn {
+  border-radius: 0;
+  font-size: 1.1rem;
 }

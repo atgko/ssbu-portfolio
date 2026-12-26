@@ -90,3 +90,15 @@
 .job li {
   margin-bottom: 5px;
 }
+
+:global([data-theme='melee']) .job {
+  border-top-color: var(--line);
+}
+
+:global([data-theme='melee']) .job summary:hover h2 {
+  text-decoration-color: var(--line);
+}
+
+:global([data-theme='melee']) .job h2 {
+  font-size: 1.6rem;
+}

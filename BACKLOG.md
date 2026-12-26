@@ -42,12 +42,7 @@ For Athavan to review (list updated 2026-12-26, after the redesign was built).
 
 ### Melee mode
 
-- [ ] **Pick a Melee direction.** Mockups are ready in `design/mockups/melee.html`: three home menus (A Original, B Widescreen, C Dial), the Projects page in the Melee frame, and three switches plus a reduced-motion version. Recommended: A with "Carry over". _Raised by Athavan, 2026-12-26._
-- [ ] **Build the chosen direction.** Same content, links and keys in both modes. Things the mockups taught us:
-  - Draw the Melee menu once in the background after loading. Without that, the first switch froze for about 600 ms in Chrome; with it, 80 to 200 ms.
-  - Fade the music from one theme to the other instead of cutting it. `audioManager` cuts it today.
-  - Say how to get back ("Press L, R, A, Space") for a few seconds after switching.
-- [ ] **Fix: the code can open a page by accident.** If a menu tile has keyboard focus, the Space at the end of L, R, A, Space switches to Melee and also opens that tile. Confirmed on the current build.
+- [ ] **Check the first switch on a real screen.** In 10 fresh, automated Chrome runs the longest pause was 125 to 215 ms in 7 and 450 to 570 ms in 3, mostly as the switch lands. If it is noticeable on your computer, look there first. _File: `src/theme/carryOver.ts`._
 
 ### Pull-Timing article (`/pull-timing`)
 
@@ -96,7 +91,8 @@ Source: "Portfolio Site Backlog: Pull-Timing article", 2026-12-22, based on the 
 - [x] **Contact**: preferred rules, four boxes and a two-field form. _Files: `Contact.tsx`, `useContactForm.ts`._
 - [x] **About**: new photo (#275, cropped only), and four strengths with real results in place of the self-rated stat bars. _Files: `About.tsx`, `src/data/profile.ts`._
 - [x] **Phone pages** follow the same designs. Projects are a grid now instead of a sideways carousel, and the resume download moved from Contact to Resume.
-- [x] **Melee mode** works on the new pages.
+- [x] **Melee mode rebuilt** from mockup A with the "Carry over" switch. Melee home menu, one metal frame for the inside pages in each section's color, music that fades between themes, a shorter trip back, a plain fade for reduced motion, and a message saying how to return. The article stays plain. The Melee menu is drawn once after the splash screen to make the first switch smoother. _Files: `src/theme/`, `MeleeMenu/`, `MeleeBackdrop/`, `audioManager.ts`, `screens.css`._
+- [x] **The Melee code no longer opens a page** when a menu item has focus, and typing it in the contact form does nothing.
 - [x] **Article text and charts**: 30-team chart readable at 375px, plus Blue Jays by season. That replaces the planned league history chart, since the league is always average by definition here. Each chart has a text summary, a numbers table, a source and a date. Includes the Retrosheet notice and links to the code and model card. _Files: `PullTiming.tsx`, `RangeChart/`._
 - [x] **Results come from the model's file**: `npm run data:pull-timing -- "C:/data/pull-timing/results/league.json"`. Only team averages are copied. A test fails if the article's main chart claims stop matching the numbers.
 

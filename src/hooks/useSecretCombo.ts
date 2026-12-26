@@ -1,42 +1,46 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
+import { COMBO, comboStep } from './comboStep.ts'
 
-const COMBO = ['l', 'r', 'a', ' ']
 const TIMEOUT_MS = 2000
 
+const isTyping = (target: EventTarget | null) =>
+  target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement
+
+/** Pass a stable function: a new one starts the code over. */
 export function useSecretCombo(onMatch: () => void): void {
-  const onMatchRef = useRef(onMatch)
-  onMatchRef.current = onMatch
-
   useEffect(() => {
-    let idx = 0
-    let timer: ReturnType<typeof setTimeout>
+    let entered = 0
+    let timer = 0
+    let isSwallowingSpace = false
 
-    function advance(e: KeyboardEvent) {
-      const key = e.key.toLowerCase()
-      if (['shift', 'control', 'alt', 'meta', 'capslock', 'tab'].includes(key)) return
-
-      if (key === COMBO[idx]) {
-        clearTimeout(timer)
-        idx++
-        if (idx === COMBO.length) {
-          idx = 0
-          onMatchRef.current()
-          return
-        }
-        timer = setTimeout(() => { idx = 0 }, TIMEOUT_MS)
-      } else {
-        clearTimeout(timer)
-        idx = key === COMBO[0] ? 1 : 0
-        if (idx === 1) {
-          timer = setTimeout(() => { idx = 0 }, TIMEOUT_MS)
-        }
+    function handleKeyDown(e: KeyboardEvent) {
+      if (isTyping(e.target)) return
+      window.clearTimeout(timer)
+      entered = comboStep(entered, e.key)
+      if (entered < COMBO.length) {
+        timer = window.setTimeout(() => (entered = 0), TIMEOUT_MS)
+        return
       }
+      entered = 0
+      isSwallowingSpace = true
+      e.preventDefault()
+      onMatch()
     }
 
-    window.addEventListener('keydown', advance)
-    return () => {
-      window.removeEventListener('keydown', advance)
-      clearTimeout(timer)
+    // Letting go of the last Space must not also open the focused menu item
+    function handleKeyUp(e: KeyboardEvent) {
+      if (!isSwallowingSpace || e.key !== ' ') return
+      isSwallowingSpace = false
+      e.preventDefault()
+      e.stopPropagation()
     }
-  }, [])
+
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('keyup', handleKeyUp, true)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('keyup', handleKeyUp, true)
+      window.clearTimeout(timer)
+    }
+  }, [onMatch])
 }

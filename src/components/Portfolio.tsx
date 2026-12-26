@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import { Home } from '../pages/Home.tsx'
 import { About } from '../pages/About.tsx'
@@ -9,32 +9,30 @@ import { Contact } from '../pages/Contact.tsx'
 import { BuildStory } from '../pages/BuildStory.tsx'
 import { NotFound } from '../pages/NotFound.tsx'
 import { useSecretCombo } from '../hooks/useSecretCombo.ts'
+import { ThemeContext } from '../theme/ThemeContext.ts'
+import { useThemeSwitch } from '../theme/useThemeSwitch.ts'
 import { audioManager } from '../audio/audioManager.ts'
 import { MobileExperience } from './MobileExperience/MobileExperience.tsx'
 import styles from './Portfolio.module.css'
+
+/** These show the switch message in their own help line, on desktop. */
+const HELP_LINE_PAGES = ['/', '/about', '/projects', '/resume', '/contact']
 
 export function Portfolio() {
   const { pathname } = useLocation()
   // The blog reads normally on phones; every other page is replaced by the swipe version.
   const hasMobileVersion = !pathname.startsWith('/blog')
-  const isMelee = useRef(false)
-  const [toast, setToast] = useState<string | null>(null)
+  const { theme, notice, toggle } = useThemeSwitch()
+  const hasHelpLine = HELP_LINE_PAGES.includes(pathname)
 
   useEffect(() => audioManager.preload(), [])
 
-  const handleCombo = useCallback(() => {
-    isMelee.current = !isMelee.current
-    const next = isMelee.current
-    document.documentElement.setAttribute('data-theme', next ? 'melee' : '')
-    audioManager.setTheme(next ? 'melee' : 'ssbu')
-    setToast(next ? 'MELEE MODE' : 'ULTIMATE MODE')
-    setTimeout(() => setToast(null), 1800)
-  }, [])
+  useSecretCombo(toggle)
 
-  useSecretCombo(handleCombo)
+  const state = useMemo(() => ({ theme, notice }), [theme, notice])
 
   return (
-    <>
+    <ThemeContext value={state}>
       {hasMobileVersion && <MobileExperience />}
       <Routes>
         <Route path="/" element={<Home />} />
@@ -48,12 +46,9 @@ export function Portfolio() {
         <Route path="*" element={<NotFound />} />
       </Routes>
 
-      {toast && (
-        <div key={toast} className={styles.toast}>
-          <span className={styles.toastTitle}>{toast}</span>
-          <span className={styles.toastSub}>L → R → A → SPACE</span>
-        </div>
-      )}
-    </>
+      <div className={`${styles.toast} ${hasHelpLine ? styles.toastQuiet : ''}`} role="status">
+        {notice}
+      </div>
+    </ThemeContext>
   )
 }

@@ -1,11 +1,41 @@
-.home {
+.worlds {
   position: relative;
   z-index: 1;
+  display: grid;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Two menus in the same place. Only the current one shows, except during the switch. */
+.world {
+  grid-area: 1 / 1;
+  min-width: 0;
+  width: 100%;
   max-width: none;
+  height: 100vh;
   margin: 0;
   padding: 0;
-  min-height: 100vh;
-  height: 100vh;
+  visibility: hidden;
+}
+
+.world[data-current='true'],
+.world[data-showing] {
+  visibility: visible;
+}
+
+.world[data-current='true'] {
+  z-index: 1;
+}
+
+.world[data-showing='back'] {
+  z-index: 0;
+}
+
+.world[data-showing='front'] {
+  z-index: 2;
+}
+
+.home {
   display: grid;
   grid-template-rows: auto 1fr auto;
   background: var(--ssbu-bg-primary);

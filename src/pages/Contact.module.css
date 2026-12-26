@@ -172,3 +172,27 @@
   font-size: 1rem;
   font-weight: 600;
 }
+
+:global([data-theme='melee']) .rules {
+  padding-right: 32px;
+  background: none;
+  clip-path: none;
+}
+
+:global([data-theme='melee']) .rules dl div {
+  border-left: 4px solid #aab2e6;
+  border-radius: 0;
+  background: var(--glass);
+}
+
+:global([data-theme='melee']) .rules dd {
+  font-size: clamp(1.4rem, 1.6vw, 2.1rem);
+}
+
+:global([data-theme='melee']) .box b {
+  font-size: clamp(1.4rem, 2.2vw, 2.5rem);
+}
+
+:global([data-theme='melee']) .form input {
+  border-radius: 0;
+}

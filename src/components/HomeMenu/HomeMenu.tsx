@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, MouseEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { audioManager } from '../../audio/audioManager.ts'
@@ -192,7 +192,7 @@ function CenterSplash({ arrowAngle, ringColor }: SplashProps) {
 
   return (
     <div className={styles.splashWrap} aria-hidden="true" style={splashStyle}>
-      <div className={styles.centerSplash}>
+      <div className={styles.centerSplash} data-carry="emblem">
         <img src={aeLogo} alt="AE" className={styles.splashLogo} />
       </div>
       <div className={styles.arrowOrbit} style={orbitStyle}>
@@ -217,14 +217,8 @@ export function HomeMenu({ activeIndex, onActiveChange }: Props) {
      signed delta to the running value, so 300° → 35° rotates +95° (clockwise),
      not -265° (counter-clockwise whip). */
   const [arrowAngle, setArrowAngle] = useState(targetAngle)
-
-  useEffect(() => {
-    setArrowAngle((prev) => {
-      const normalizedPrev = ((prev % 360) + 360) % 360
-      const delta = ((targetAngle - normalizedPrev + 540) % 360) - 180
-      return prev + delta
-    })
-  }, [targetAngle])
+  const shortestTurn = (((targetAngle - arrowAngle) % 360) + 540) % 360 - 180
+  if (shortestTurn !== 0) setArrowAngle(arrowAngle + shortestTurn)
 
   function handleTileClick(e: MouseEvent, path: string, idx: number) {
     e.preventDefault()
@@ -283,6 +277,8 @@ export function HomeMenu({ activeIndex, onActiveChange }: Props) {
             role="link"
             onClick={(e) => handleTileClick(e, item.path, idx)}
             className={tileClass}
+            data-carry="item"
+            data-active={isActive}
             ref={(el) => {
               linkRefs.current[idx] = el
             }}
@@ -297,7 +293,7 @@ export function HomeMenu({ activeIndex, onActiveChange }: Props) {
             </span>
             <span className={styles.tileInner}>
               <MenuIcon kind={item.icon} />
-              <span className={styles.label}>{item.section}</span>
+              <span className={styles.label} data-carry="label">{item.section}</span>
             </span>
             <span className={styles.perimeterLight} aria-hidden="true" />
           </a>

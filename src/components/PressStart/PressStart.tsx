@@ -10,7 +10,12 @@ let hasBeenDismissed = false
 
 const FLASH_DURATION_MS = 320
 
-export function PressStart() {
+interface Props {
+  /** Called once the menu is in view. Pass a stable function. */
+  onDone: () => void
+}
+
+export function PressStart({ onDone }: Props) {
   const [visible, setVisible] = useState<boolean>(() => !hasBeenDismissed)
   const [dismissing, setDismissing] = useState(false)
   const buttonRef = useRef<HTMLButtonElement | null>(null)
@@ -29,6 +34,10 @@ export function PressStart() {
     }
     return () => { delete document.documentElement.dataset.splash }
   }, [visible])
+
+  useEffect(() => {
+    if (!visible) onDone()
+  }, [visible, onDone])
 
   // If the splash was skipped (navigating back to Home mid-session),
   // re-unlock audio on the first user interaction.

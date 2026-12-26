@@ -117,3 +117,42 @@ test('notifies subscribers until they unsubscribe', () => {
   manager.setMuted(false)
   assert.equal(calls, 1)
 })
+
+test('switching games fades one track into the other, then pauses the old one', (t) => {
+  t.mock.timers.enable({ apis: ['setInterval', 'Date'] })
+  const manager = new AudioManager()
+  manager.unlock()
+  const [ultimate] = playing()
+  const full = ultimate!.volume
+
+  manager.setTheme('melee', 1000)
+  t.mock.timers.tick(520)
+  const melee = playing().find((audio) => /Melee/.test(audio.src))!
+  assert.equal(playing().length, 2)
+  assert.ok(melee.volume > 0 && melee.volume < full)
+  assert.ok(ultimate!.volume > 0 && ultimate!.volume < full)
+
+  t.mock.timers.tick(600)
+  assert.deepEqual(playing(), [melee])
+  assert.equal(melee.volume, full)
+})
+
+test('switching back resumes the same track instead of starting over', () => {
+  const manager = new AudioManager()
+  manager.unlock()
+  manager.setTheme('melee')
+  manager.setTheme('ssbu')
+  assert.equal(FakeAudio.created.length, 2)
+  assert.match(playing()[0]?.src ?? '', /Ultimate/)
+})
+
+test('muting in the middle of a fade silences both tracks', (t) => {
+  t.mock.timers.enable({ apis: ['setInterval', 'Date'] })
+  const manager = new AudioManager()
+  manager.unlock()
+  manager.setTheme('melee', 1000)
+  t.mock.timers.tick(200)
+  manager.setMuted(true)
+  t.mock.timers.tick(2000)
+  assert.equal(playing().length, 0)
+})

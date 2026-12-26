@@ -88,3 +88,21 @@
   max-width: 48ch;
   font-size: clamp(1.25rem, 1.4vw, 1.7rem);
 }
+
+:global([data-theme='melee']) .photo {
+  border-right: 5px solid var(--line);
+}
+
+:global([data-theme='melee']) .selected {
+  border-radius: 0;
+}
+
+:global([data-theme='melee']) .move {
+  font-size: clamp(1.4rem, 1.6vw, 2rem);
+}
+
+:global([data-theme='melee']) .proof {
+  border-left: 4px solid #aab2e6;
+  background: var(--glass);
+  border-radius: 0;
+}

@@ -1,4 +1,6 @@
-:root {
+/* The attribute lets one element keep the Ultimate look while Melee mode is on */
+:root,
+[data-theme='ssbu'] {
   --ssbu-bg-primary: #0a0a1a;
   --ssbu-bg-panel: #12122a;
   --ssbu-gold: #f5c518;
@@ -7,7 +9,7 @@
   --ssbu-blue: #1a4fff;
   --ssbu-white: #ffffff;
   --ssbu-glow: 0 0 16px rgba(245, 197, 24, 0.7);
-  --ssbu-font-display: 'Rajdhani', 'Bebas Neue', sans-serif;
+  --ssbu-font-display: 'Rajdhani', sans-serif;
   --ssbu-font-body: 'Exo 2', sans-serif;
   --ssbu-transition-speed: 180ms;
 
@@ -26,32 +28,17 @@
   --sound-off: #ff4438;
 }
 
-/* ─── Melee Easter-egg theme (activated via L → R → A → SPACE) ────── */
+/* ─── Melee mode (L, R, A, Space) ─────────────────────────────────── */
 
-[data-theme="melee"] {
-  --ssbu-bg-primary: #020c1e;
-  --ssbu-bg-panel: #041830;
-  --ssbu-gold: #ffd200;
+[data-theme='melee'] {
+  --ssbu-bg-primary: #05061a;
+  --ssbu-bg-panel: #0a0b26;
+  --ssbu-gold: #ffe11f;
   --ssbu-gold-light: #ffee66;
-  --ssbu-blue: #0055ff;
-  --ssbu-glow: 0 0 16px rgba(255, 210, 0, 0.9);
-  --ssbu-font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --ssbu-glow: 0 0 16px rgba(255, 225, 31, 0.9);
+  --ssbu-font-display: 'Helvetica Neue', Arial, sans-serif;
+  --melee-accent: #a9b8ff;
+  --tile-build: #a98bff;
 
-  /* Melee blue palette */
-  --melee-accent: #5dc8ff;
-  --melee-accent-dim: rgba(93, 200, 255, 0.12);
-  /* Melee red palette (used on About + Contact) */
-  --melee-red: #cc1122;
-  --melee-red-dim: rgba(204, 17, 34, 0.12);
-
-  /* All tiles → same dark navy for Melee monochrome look */
-  --tile-smash:   #060e20;
-  --tile-spirits: #060e20;
-  --tile-games:   #060e20;
-  --tile-vault:   #060e20;
-  --tile-online:  #060e20;
-  --tile-build:   #060e20;
-
-  --switch-bar-bg: #010810;
-  --switch-bar-fg: #5dc8ff;
+  --switch-bar-bg: #05061a;
 }

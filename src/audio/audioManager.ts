@@ -1,16 +1,18 @@
 type Theme = 'ssbu' | 'melee'
-type EffectType = 'break' | 'forward' | 'back'
+type EffectType = 'break' | 'forward' | 'back' | 'arrive'
 
 const EFFECTS: Record<Theme, Record<EffectType, string>> = {
   ssbu: {
     break:   '/sounds/ssbubreak.wav',
     forward: '/sounds/se_menu_movieedit_cut.wav',
     back:    '/sounds/ssbuback.wav',
+    arrive:  '/sounds/ssbuforward.wav',
   },
   melee: {
     break:   '/sounds/ssbubreak.wav',
     forward: '/sounds/meleeforwarad.wav',
     back:    '/sounds/meleeback.wav',
+    arrive:  '/sounds/meleeforwarad.wav',
   },
 }
 
@@ -21,6 +23,7 @@ const MUSIC: Record<Theme, string> = {
 
 const EFFECT_VOLUME = 0.55
 const MUSIC_VOLUME  = 0.28
+const FADE_STEP_MS  = 40
 
 const MUTE_KEY = 'soundMuted'
 
@@ -42,8 +45,9 @@ function saveMuted(muted: boolean): void {
 
 export class AudioManager {
   private theme: Theme = 'ssbu'
-  private bgMusic: HTMLAudioElement | null = null
-  private currentMusicSrc: string | null = null
+  /** Kept for the whole visit, so each theme picks up where it left off. */
+  private tracks = new Map<Theme, HTMLAudioElement>()
+  private fadeTimer: ReturnType<typeof setInterval> | undefined
   private musicUnlocked = false
   private muted = readMuted()
   private quiet = false
@@ -106,9 +110,10 @@ export class AudioManager {
     this.syncMusic()
   }
 
-  setTheme(theme: Theme): void {
+  /** With `fadeMs`, the old music fades out while the new one fades in. */
+  setTheme(theme: Theme, fadeMs = 0): void {
     this.theme = theme
-    this.syncMusic()
+    this.syncMusic(fadeMs)
   }
 
   unlock(): void {
@@ -141,29 +146,47 @@ export class AudioManager {
     }
   }
 
-  private syncMusic(): void {
-    if (this.musicUnlocked && !this.muted && !this.quiet) {
-      this.startMusic(MUSIC[this.theme])
-    } else {
-      this.bgMusic?.pause()
-    }
-  }
-
-  private startMusic(src: string): void {
-    if (this.bgMusic && this.currentMusicSrc === src) {
-      if (this.bgMusic.paused) this.bgMusic.play().catch(() => {})
+  private syncMusic(fadeMs = 0): void {
+    clearInterval(this.fadeTimer)
+    if (!this.musicUnlocked || this.muted || this.quiet) {
+      this.tracks.forEach((track) => track.pause())
       return
     }
-    if (this.bgMusic) {
-      this.bgMusic.pause()
-      this.bgMusic.src = ''
+    const next = this.track(this.theme)
+    const others = [...this.tracks.values()].filter((track) => track !== next)
+    if (fadeMs > 0 && next.paused) next.volume = 0
+    if (next.paused) next.play().catch(() => {})
+    if (fadeMs > 0) {
+      this.crossfade(next, others, fadeMs)
+      return
     }
-    const audio = new Audio(src)
-    audio.volume = MUSIC_VOLUME
+    next.volume = MUSIC_VOLUME
+    others.forEach((track) => track.pause())
+  }
+
+  private crossfade(next: HTMLAudioElement, others: HTMLAudioElement[], fadeMs: number): void {
+    const from = next.volume
+    const startedAt = Date.now()
+    const othersFrom = others.map((track) => track.volume)
+    this.fadeTimer = setInterval(() => {
+      const done = Math.min(1, (Date.now() - startedAt) / fadeMs)
+      next.volume = from + (MUSIC_VOLUME - from) * done
+      others.forEach((track, i) => {
+        track.volume = (othersFrom[i] ?? 0) * (1 - done)
+      })
+      if (done < 1) return
+      clearInterval(this.fadeTimer)
+      others.forEach((track) => track.pause())
+    }, FADE_STEP_MS)
+  }
+
+  private track(theme: Theme): HTMLAudioElement {
+    const existing = this.tracks.get(theme)
+    if (existing) return existing
+    const audio = new Audio(MUSIC[theme])
     audio.loop = true
-    audio.play().catch(() => {})
-    this.bgMusic = audio
-    this.currentMusicSrc = src
+    this.tracks.set(theme, audio)
+    return audio
   }
 }
 

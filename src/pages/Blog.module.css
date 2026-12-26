@@ -114,3 +114,22 @@
   outline: 2px solid var(--ssbu-gold);
   outline-offset: 3px;
 }
+
+/* ─── Melee mode ──────────────────────────────────────────────────── */
+
+:global([data-theme='melee']) .topBar {
+  border-bottom-color: #6f8dff;
+}
+
+:global([data-theme='melee']) .content {
+  margin: 5vh auto;
+  padding: 44px 48px 30px;
+  border: 5px solid #6f8dff;
+  border-radius: 0 26px 26px 26px;
+  background: rgba(2, 3, 20, 0.62);
+}
+
+:global([data-theme='melee']) .heading {
+  color: var(--ssbu-gold);
+  font-style: italic;
+}

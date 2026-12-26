@@ -25,7 +25,7 @@ export function ArticleLayout({ post, repoUrl, children }: Props) {
   }, [])
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-theme="ssbu">
       <header className={styles.header}>
         <Link to="/" className={styles.brand}>
           Athavan Elangko

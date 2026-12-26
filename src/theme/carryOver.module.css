@@ -1,0 +1,36 @@
+/* Stand-ins that travel between the two home menus */
+.flight {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.item {
+  position: absolute;
+}
+
+.label {
+  position: absolute;
+  z-index: 1;
+  translate: 0 -50%;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.emblem {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  overflow: hidden;
+  border-style: solid;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2c2c5a 0%, #0a0a1a 95%);
+}
+
+.emblem img {
+  grid-area: 1 / 1;
+  place-self: center;
+}

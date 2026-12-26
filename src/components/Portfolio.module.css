@@ -1,46 +1,28 @@
-@keyframes toastPop {
-  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
-  18%  { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
-  30%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  75%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
-}
-
 .toast {
   position: fixed;
-  top: 50%;
+  bottom: 28px;
   left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 20px 40px 18px;
-  background: rgba(6, 6, 18, 0.92);
-  border: 2px solid var(--ssbu-gold);
-  box-shadow:
-    0 0 0 1px var(--ssbu-gold),
-    0 0 40px rgba(245, 197, 24, 0.35),
-    0 8px 32px rgba(0, 0, 0, 0.8);
+  z-index: 10002;
+  width: max-content;
+  max-width: 90vw;
+  padding: 10px 26px;
+  border: 3px solid #c9cce0;
+  border-radius: 8px;
+  background: #05061a;
+  color: #ffffff;
+  font: 700 1.1rem/1.3 var(--ssbu-font-display);
+  text-align: center;
+  translate: -50% 0;
   pointer-events: none;
-  animation: toastPop 1.8s ease forwards;
 }
 
-.toastTitle {
-  font-family: var(--ssbu-font-display);
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  color: var(--ssbu-gold);
-  text-transform: uppercase;
-  line-height: 1;
+.toast:empty {
+  clip-path: inset(50%);
 }
 
-.toastSub {
-  font-family: var(--ssbu-font-body);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.62);
-  text-transform: uppercase;
+/* The page's own help line shows the message; this copy is for screen readers */
+@media (min-width: 961px) {
+  .toastQuiet {
+    clip-path: inset(50%);
+  }
 }

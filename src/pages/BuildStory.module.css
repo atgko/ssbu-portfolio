@@ -377,6 +377,10 @@
 
 /* ─── Melee mode overrides ───────────────────────────────────────── */
 
+:global([data-theme="melee"]) .page {
+  background: rgba(2, 3, 20, 0.78);
+}
+
 :global([data-theme="melee"]) .topBar {
   border-bottom-color: var(--melee-accent);
 }

@@ -118,3 +118,46 @@
   color: var(--on-pick);
   box-shadow: 0 0 0 4px #000000;
 }
+
+:global([data-theme='melee']) .detail {
+  padding-right: 24px;
+  background: none;
+  clip-path: none;
+}
+
+:global([data-theme='melee']) .detail .art {
+  border: 4px solid #aab2e6;
+  border-radius: 0;
+}
+
+:global([data-theme='melee']) .facts dd {
+  color: #ffd66a;
+  font-size: 1.2rem;
+}
+
+:global([data-theme='melee']) .tile {
+  border: 4px solid var(--gold);
+  border-radius: 0;
+  color: #ffd66a;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+
+:global([data-theme='melee']) .tile span {
+  font-size: 1.25rem;
+}
+
+:global([data-theme='melee']) .tile:hover {
+  border-color: var(--pick);
+}
+
+:global([data-theme='melee']) .tile[aria-pressed='true'] {
+  border-color: var(--pick);
+  color: #000000;
+  box-shadow: none;
+}
+
+/* The cut corners would hide an outside outline */
+:global([data-theme='melee']) .tile:focus-visible {
+  outline-color: #000000;
+  outline-offset: -8px;
+}

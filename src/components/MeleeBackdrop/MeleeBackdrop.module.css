@@ -1,0 +1,54 @@
+.space {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(
+    60% 70% at 76% 42%,
+    #24207a 0,
+    #0c0b34 46%,
+    var(--ssbu-bg-primary) 100%
+  );
+}
+
+.space::before {
+  content: '';
+  position: absolute;
+  inset: -60px;
+  background:
+    linear-gradient(rgba(109, 134, 255, 0.17) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(109, 134, 255, 0.17) 1px, transparent 1px) 0 0 / 56px 56px;
+  animation: drift 24s linear var(--clock) infinite;
+}
+
+.space svg {
+  position: absolute;
+  top: 45%;
+  left: 76%;
+  width: 130vh;
+  height: 130vh;
+  translate: -50% -50%;
+  fill: none;
+  stroke: #a9a4ff;
+  animation: turn 70s linear var(--clock) infinite;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(56px, 56px);
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space::before,
+  .space svg {
+    animation: none;
+  }
+}
