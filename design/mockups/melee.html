@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Melee mode mockups</title>
+<link rel="stylesheet" href="melee.css">
+<body data-game="ultimate" data-view="home" data-home="a">
+<nav class="controls" aria-label="Mockup controls">
+  <a href="index.html">All</a>
+  <fieldset data-set="home"><legend>Melee menu</legend>
+    <button data-v="a">A Original</button><button data-v="b">B Widescreen</button><button data-v="c">C Dial</button>
+  </fieldset>
+  <fieldset data-set="move"><legend>Switch</legend>
+    <button data-v="carry">1 Carry over</button><button data-v="disc">2 Change disc</button><button data-v="cut">3 Quick cut</button><button data-v="fade">Reduced motion</button>
+  </fieldset>
+  <button id="slow" aria-pressed="false">Slow motion</button>
+  <button id="sound" aria-pressed="true">Sound</button>
+  <button id="go">Switch to Melee</button>
+</nav>
+<div id="stage">
+  <section class="world ultimate" id="ultimate" aria-label="Ultimate home menu"></section>
+  <section class="world melee" id="melee" aria-label="Melee home menu"></section>
+  <section class="world inside" id="inside" aria-label="Projects"></section>
+  <div id="ghosts" aria-hidden="true"></div>
+  <div id="emblem" aria-hidden="true"><img class="blue" src="../../src/assets/personal/ae-logo.png" alt=""><img class="gold" src="../../src/assets/personal/ae-logo.png" alt=""></div>
+</div>
+<script src="melee.js"></script>
+</body>
+</html>
