@@ -40,6 +40,10 @@ For Athavan to review (list updated 2026-12-26, after the redesign was built).
 - [ ] **Build Story page** also has the older look, and its version history stops in May 2026.
 - [ ] **Pictures for Pull-Timing and PocketBeane.** Both show a plain "P".
 
+### Melee mode
+
+- [ ] **Make the Melee switch feel like a different game.** Today it mostly recolors the same pages. Change the color, sound and feel together. Start with mockups of the home menu, one inside page and the switch itself, then apply the chosen direction everywhere. Same content, links and keys in both modes. _Raised by Athavan, 2026-12-26. References: `menu reference pics/340px-Melee_Menu.png`, `meleemenu2.jfif`._
+
 ### Pull-Timing article (`/pull-timing`)
 
 Source: "Portfolio Site Backlog: Pull-Timing article", 2026-12-22, based on the Pull-Timing Model PRD. The page now has the full draft and real results, but stays unlisted until `published` is set in `src/data/posts.ts`.
