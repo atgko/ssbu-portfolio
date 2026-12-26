@@ -8,17 +8,41 @@ Format per item: short title, what to change, source / when it was raised. Use c
 
 ## Needs your input
 
-Everything here is waiting on Athavan. Nothing else is blocked by these.
+For Athavan to review next session (list updated 2026-12-26).
 
-- [ ] **New About photo.** The file has not been chosen yet. It replaces `src/assets/personal/fighter.jpg` (used by the About page and the mobile fighter page).
-- [ ] **Pick a direction for each redesign.** Open `design/mockups/index.html`; there are three options each for Projects, Resume, Contact and About. See "Redesigns" below.
-- [ ] **Confirm resume facts.** Make Salt Lake and AZ-900 are on the site but not in the new base resume. Keep or drop them?
-- [ ] **Confirm project facts.** Capstone still says "Coming Soon / TBD" although the degree finished in December 2026. PocketBeane says "In Progress" but the project note says it is parked. Signal is described as using "pharma sales call transcripts" on the site and "user-interview transcripts" in the resume. MoMentum (People's Choice Award, Hack for Humanity) is in the resume but not on the site.
-- [ ] **Job title.** The site says "Product Manager · Technical Program Manager"; the new resume leads with "Technical project manager".
-- [ ] **Article title.** "Pull timing: when should the starter come out?" is a working title.
-- [ ] **Two readings to check.** The Resume page now uses shorter bullets written from the base resume, and the public PDF is the December 15 version, which includes your phone number (the old one did too).
-- [ ] **Analytics tool.** Needed before the Pull-Timing article launches. Vercel Web Analytics needs a paid plan for custom events, so check the plan or choose another tool.
-- [ ] **Pull-Timing model outputs.** Results file format with sample data, the decisions to feature, and the final headline.
+### Questions to answer
+
+- [ ] **1. Which mockup for each page?** Open `design/mockups/index.html`. Ideas can be mixed between options.
+
+  | Page | Options | Claude's pick | Why |
+  |---|---|---|---|
+  | Projects | A Collection, B Stage select, C Results | A | Shows all six at once, and works for projects without screenshots |
+  | Resume | A Vault, B One sheet, C Route | B | Fastest for a recruiter to read |
+  | Contact | A Online menu, B Versus, C Rules | B | You on one side, "Your team here" on the other |
+  | About | A Fighter select, B Challenger, C Move set | C | Replaces the self-rated stat bars with real results |
+
+  - Contact A and B drop the request form; C keeps a one-line version. Is dropping it fine?
+  - The mockups leave out the About stat bars and the project "power" and "level" numbers, because nothing backs them up. Is that fine?
+- [ ] **2. Which photo goes on the About page?** Not the two blue-suit photos (#275 and #277). Until then the current one stays. It replaces `src/assets/personal/fighter.jpg`, which the mobile page also uses.
+- [ ] **3. Should Make Salt Lake and AZ-900 stay on the Resume page?** Neither is in the new base resume. Both are still on the site.
+- [ ] **4. What should these projects say?**
+  - [ ] **Capstone:** still "Coming Soon / TBD", but the degree finished in December 2026.
+  - [ ] **PocketBeane:** says "In Progress"; your project note says it is parked.
+  - [ ] **Signal:** the site says "pharma sales call transcripts"; the resume says "user-interview transcripts".
+  - [ ] **MoMentum:** People's Choice Award at Hack for Humanity, in the resume but not on the site. Add it?
+- [ ] **5. Which job title?** The site says "Product Manager · Technical Program Manager"; the new resume leads with "Technical project manager".
+- [ ] **6. Is the teaching assistant role still current?** The resume says "February 2026 – Present", which the site now uses. The old site entry said February to August 2026.
+- [ ] **7. Which "design with intent" skill did you mean?** Several GitHub projects share the name, so none was installed. Send the link if you still want it.
+- [ ] **8. Which analytics tool for the article?** It must work on launch day. Vercel Web Analytics needs a paid plan for custom events, so check your plan or choose another tool.
+- [ ] **9. What is the article called?** "Pull timing: when should the starter come out?" is a working title.
+
+### To do
+
+- [ ] **Read the shortened resume bullets** on the Resume page. They were condensed from the December 15 base resume.
+- [ ] **Check the public resume PDF.** It includes your phone number, as the old one did. Supply a version without it if you prefer.
+- [ ] **Try the branch locally** (`feat/site-revamp`, then `npm run dev`): sound button, Blog, `/pull-timing`, About, Contact and Resume.
+- [ ] **Decide when to publish.** Nothing is pushed. Pushing the branch should give a Vercel preview link, which is also where `/pull-timing` and its link preview need checking; merging to `main` goes live.
+- [ ] **Pull-Timing model outputs:** results file format with sample data, the decisions to feature, and the final headline. The article's charts wait on these.
 
 ---
 
@@ -34,7 +58,6 @@ Tools: Impeccable, Hallmark, unslop-anything and Anthropic's frontend-design ski
 - [ ] **About.** Rethink the page, keeping the "Selected" tag and an unfiltered photo.
 - [ ] **Blog.** Look and feel can follow once the directions above are chosen.
 - [ ] **Mobile pages** follow the chosen directions.
-- [ ] **Self-rated numbers.** The About stat bars and the project "power" and "level" numbers have nothing behind them. The mockups leave them out; confirm that is fine.
 - [ ] **Score each finished page** with `/unslop-anything review` before it ships.
 
 ### Pull-Timing article (`/pull-timing`)
