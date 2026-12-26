@@ -1,69 +1,44 @@
-import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from '../../data/resume.ts'
+import { CERTIFICATIONS, EDUCATION, EXPERIENCE, TOOLS } from '../../data/resume.ts'
+import { Icon } from '../Icon/Icon.tsx'
+import shared from './MobilePage.module.css'
 import styles from './ResumePage.module.css'
-
-const STATUS_COLOR = { Earned: '#22cc66', 'In Progress': '#f5c518' } as const
 
 export function ResumePage() {
   return (
-    <div className={styles.page}>
-      <div className={styles.content}>
-
-        <header className={styles.header}>
-          <span className={styles.headerLabel}>ARCHIVE</span>
-          <div className={styles.headerAccent} />
-        </header>
-
-        <p className={styles.sectionHeading}>EXPERIENCE</p>
-
-        <div className={styles.eduList}>
-          {EXPERIENCE.map(e => (
-            <div key={e.id} className={styles.eduEntry}>
-              <div className={styles.eduAccent} style={{ background: e.color }} />
-              <div className={styles.eduBody}>
-                <span className={styles.eduDegree}>{e.title}</span>
-                <span className={styles.eduSchool}>{e.org}</span>
-                <span className={styles.eduPeriod}>{e.period}</span>
-              </div>
-            </div>
+    <div className={shared.page} data-screen="resume">
+      <div className={`${shared.content} ${styles.content}`}>
+        <h2 className={shared.heading}>Resume</h2>
+        <a className="btn" href="/resume.pdf" download>
+          <Icon name="down" />
+          Download PDF
+        </a>
+        <ul className={styles.jobs}>
+          {EXPERIENCE.map((job) => (
+            <li key={job.id}>
+              <h3>
+                {job.title}, {job.org}
+              </h3>
+              <p className={styles.years}>{job.years}</p>
+              <p>{job.highlight}</p>
+            </li>
           ))}
-        </div>
-
-        <p className={styles.sectionHeading}>EDUCATION</p>
-
-        <div className={styles.eduList}>
-          {EDUCATION.map(e => (
-            <div key={e.id} className={styles.eduEntry}>
-              <div className={styles.eduAccent} style={{ background: e.color }} />
-              <div className={styles.eduBody}>
-                <span className={styles.eduDegree}>{e.degree}</span>
-                <span className={styles.eduSchool}>{e.institution}</span>
-                {e.school && <span className={styles.eduSub}>{e.school}</span>}
-                <span className={styles.eduPeriod}>{e.period}</span>
-              </div>
-            </div>
+        </ul>
+        <h3>Education</h3>
+        <ul>
+          {EDUCATION.map((e) => (
+            <li key={e.degree}>
+              {e.degree}, {e.school}, {e.year}
+            </li>
           ))}
-        </div>
-
-        <p className={styles.sectionHeading}>CERTIFICATIONS</p>
-
-        <div className={styles.certList}>
-          {CERTIFICATIONS.map(c => (
-            <div key={c.code} className={styles.certEntry}>
-              <div className={styles.certCode} style={{ background: c.color }}>{c.code}</div>
-              <div className={styles.certBody}>
-                <span className={styles.certName}>{c.name}</span>
-                <span className={styles.certIssuer}>{c.issuer}</span>
-              </div>
-              <span
-                className={styles.certStatus}
-                style={{ color: STATUS_COLOR[c.status], borderColor: STATUS_COLOR[c.status] }}
-              >
-                {c.status === 'Earned' ? '✓' : '⟳'}
-              </span>
-            </div>
+        </ul>
+        <h3>Certifications</h3>
+        <ul>
+          {CERTIFICATIONS.map((c) => (
+            <li key={c}>{c}</li>
           ))}
-        </div>
-
+        </ul>
+        <h3>Tools</h3>
+        <p>{TOOLS}</p>
       </div>
     </div>
   )

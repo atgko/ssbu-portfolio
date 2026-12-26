@@ -1,0 +1,101 @@
+/* Palettes for the menu screens, on desktop and mobile. Each follows its home-menu tile. */
+[data-screen] {
+  --ink: #15101a;
+  --paper: #fffdf8;
+  --pick: #ffe600;
+  --on-pick: #000000;
+  --on-main: #ffffff;
+}
+
+[data-screen='about'] { --main: #cf2a1f; --deep: #4a0c0a; --tint: #ffe5e0; }
+[data-screen='projects'] { --main: #17823a; --deep: #0a3f1b; --tint: #dff5e4; }
+[data-screen='resume'] { --main: #c41e69; --deep: #4a0a2a; --tint: #ffe3ee; }
+[data-screen='contact'] { --main: #e8870c; --deep: #45230a; --tint: #fff0d6; --on-main: #000000; }
+
+/* Melee mode turns every screen the same navy, like the home menu */
+[data-theme='melee'] [data-screen] {
+  --ink: #e6f4ff;
+  --paper: #041830;
+  --pick: #ffd200;
+  --main: #0b3a7a;
+  --deep: #020c1e;
+  --tint: #06203f;
+  --on-main: #ffffff;
+}
+
+/* Slanted game button: yellow edge when picked */
+.slab {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 6px solid var(--deep);
+  border-radius: 14px 4px 14px 4px;
+  background: var(--deep);
+  color: #ffffff;
+  text-align: left;
+  transform: skewX(-6deg);
+  transition: border-color 120ms ease;
+}
+
+.slab > * {
+  transform: skewX(6deg);
+}
+
+a.slab:hover,
+button.slab:hover,
+.slab[aria-pressed='true'] {
+  border-color: var(--pick);
+  filter: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 10px 3px 10px 3px;
+  background: var(--pick);
+  color: var(--on-pick);
+  font: 700 1.3rem/1.1 var(--ssbu-font-display);
+}
+
+.btn:hover {
+  background: #ffffff;
+  filter: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.btnAlt {
+  background: #000000;
+  color: #ffffff;
+}
+
+.btnAlt:hover {
+  background: var(--deep);
+}
+
+[data-screen] :is(a, button, summary, input, [tabindex]):focus-visible {
+  outline: 4px solid var(--focus, #000000);
+  outline-offset: 3px;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slab,
+  .btn {
+    transition: none;
+  }
+}
+
+[data-theme='melee'] [data-screen] {
+  --focus: #ffffff;
+}

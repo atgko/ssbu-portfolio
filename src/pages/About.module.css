@@ -1,347 +1,90 @@
-.page {
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-height: 100vh;
-  height: 100vh;
+.layout {
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  background: var(--ssbu-bg-primary);
-  overflow: hidden;
-  font-family: var(--ssbu-font-body);
-  color: var(--ssbu-white);
+  grid-template-columns: clamp(290px, 32vw, 640px) 1fr;
+  min-height: 100%;
+  background: var(--tint);
 }
 
-/* ─── Top bar ─────────────────────────────────────────────────────── */
-
-.topBar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 0.48rem 1.25rem;
-  background: var(--switch-bar-bg);
-  border-bottom: 2px solid var(--tile-smash);
-  font-family: var(--ssbu-font-display);
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-
-.backBtn {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--ssbu-white);
-  padding: 5px 12px;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  transition:
-    border-color 150ms ease,
-    color 150ms ease;
-}
-
-.backBtn:hover {
-  border-color: var(--ssbu-gold);
-  color: var(--ssbu-gold);
-  filter: none;
-}
-
-.screenTitle {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: rgba(255, 255, 255, 0.4);
-  margin-left: auto;
-}
-
-.p1Badge {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--ssbu-gold);
-  padding: 3px 8px;
-  border: 1px solid var(--ssbu-gold);
-}
-
-/* ─── Stage ───────────────────────────────────────────────────────── */
-
-.stage {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 0;
-  overflow: hidden;
-}
-
-/* ─── Fighter art (left) ──────────────────────────────────────────── */
-
-.fighterArea {
+.photo {
   position: relative;
-  overflow: hidden;
-  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--main);
 }
 
-.fighterImage {
+/* Out of the flow, so the photo fills the column without setting the page height */
+.photo img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  object-fit: cover;
+  object-position: 50% 30%;
 }
 
-.selectedBadge {
+.selected {
   position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--ssbu-font-display);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--ssbu-gold);
-  padding: 3px 10px;
-  border: 1px solid rgba(245, 197, 24, 0.5);
-  background: rgba(0, 0, 0, 0.85);
-  white-space: nowrap;
-  z-index: 3;
+  bottom: 22px;
+  left: 24px;
+  padding: 9px 20px 8px;
+  border-radius: 8px 3px 8px 3px;
+  background: var(--pick);
+  color: var(--on-pick);
+  font: 700 1.5rem/1 var(--ssbu-font-display);
 }
 
-/* ─── Info panel (right) ──────────────────────────────────────────── */
-
-.infoPanel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 11px;
-  padding: 20px 36px 20px 28px;
-  overflow-y: auto;
-}
-
-.nameBanner {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding-left: 14px;
-  border-left: 5px solid var(--tile-smash);
-}
-
-.fighterNum {
-  font-family: var(--ssbu-font-display);
-  font-size: clamp(0.9rem, 1.4vw, 1.2rem);
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.62);
-  letter-spacing: 0.05em;
-}
-
-.fighterName {
-  font-family: var(--ssbu-font-display);
-  font-size: clamp(1.8rem, 3vw, 3rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  color: var(--ssbu-white);
-  text-shadow:
-    0 0 22px rgba(200, 40, 31, 0.5),
-    0 2px 8px rgba(0, 0, 0, 0.7);
-}
-
-.fighterTitle {
-  font-family: var(--ssbu-font-display);
-  font-size: clamp(0.8rem, 1.3vw, 1.12rem);
-  font-weight: 600;
-  color: var(--ssbu-gold);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-/* Metadata box */
-
-.metaBox {
+.text {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 5px 12px;
-  padding: 8px 12px;
-  margin: 0;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 2px solid rgba(200, 40, 31, 0.55);
+  grid-template-rows: auto auto minmax(340px, 1fr);
+  gap: 20px;
+  padding: 34px 54px 26px 48px;
 }
 
-.metaKey {
-  font-family: var(--ssbu-font-display);
-  font-size: 0.67rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--ssbu-gold);
-  text-transform: uppercase;
-  align-self: center;
-  white-space: nowrap;
+.text h1 {
+  font-size: clamp(3.4rem, 5.4vw, 5.6rem);
 }
 
-.metaVal {
-  font-family: var(--ssbu-font-body);
-  font-size: clamp(0.74rem, 1.04vw, 0.9rem);
-  color: rgba(255, 255, 255, 0.78);
-  line-height: 1.4;
-  margin: 0;
+.intro {
+  max-width: 62ch;
+  font-size: clamp(1.25rem, 1.4vw, 1.7rem);
 }
 
-/* Bio */
-
-.bio {
-  font-family: var(--ssbu-font-body);
-  font-size: clamp(0.76rem, 1.05vw, 0.92rem);
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.62);
-  margin: 0;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Stats */
-
-.statsSection {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.statsHeading {
-  font-family: var(--ssbu-font-display);
-  font-size: 0.67rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: rgba(255, 255, 255, 0.62);
-  text-transform: uppercase;
-  margin: 0 0 4px;
-}
-
-.statRow {
+.moves {
   display: grid;
-  grid-template-columns: 110px 1fr;
-  align-items: center;
+  grid-template-columns: minmax(230px, 26%) 1fr;
+  gap: 22px;
+}
+
+.list {
+  display: grid;
   gap: 10px;
 }
 
-.statLabel {
-  font-family: var(--ssbu-font-display);
-  font-size: clamp(0.66rem, 0.94vw, 0.84rem);
+.move {
+  padding: 0 18px;
+  font-size: clamp(1.6rem, 1.8vw, 2.2rem);
   font-weight: 700;
-  letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
-  text-align: right;
+  line-height: 1;
 }
 
-.statBar {
-  display: flex;
-  gap: 2px;
-  align-items: center;
-}
-
-.segment {
+.move span {
   display: block;
-  width: clamp(7px, 1vw, 13px);
-  height: 11px;
-  flex-shrink: 0;
-  transform-origin: bottom;
 }
 
-.segOn {
-  background: var(--ssbu-gold);
-  box-shadow: 0 0 5px rgba(245, 197, 24, 0.55);
-}
-
-.segOff {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-/* ─── Bottom bar ─────────────────────────────────────────────────── */
-
-.bottomBar {
+.proof {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  padding: 0.48rem 1.25rem;
-  background: var(--switch-bar-bg);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  font-family: var(--ssbu-font-body);
-  font-size: 0.78rem;
+  gap: 14px;
+  padding: 26px clamp(22px, 3vw, 38px);
+  border-radius: 28px 6px 28px 6px;
+  background: var(--main);
+  color: var(--on-main);
 }
 
-.hint {
-  color: rgba(255, 255, 255, 0.62);
-  letter-spacing: 0.04em;
+.proof h2 {
+  font-size: clamp(2.4rem, 3.6vw, 4.8rem);
 }
 
-.hint kbd {
-  font-family: var(--ssbu-font-display);
-  font-size: 0.74rem;
-  color: rgba(255, 255, 255, 0.52);
-  padding: 1px 5px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page {
-    transition: none;
-  }
-}
-
-/* ─── Large-screen scaling (>1920px) ─────────────────────────────── */
-
-@media (min-width: 1921px) {
-  .fighterNum {
-    font-size: clamp(1.2rem, 1.4vw, 2rem);
-  }
-
-  .fighterName {
-    font-size: clamp(3rem, 3vw, 5rem);
-  }
-
-  .fighterTitle {
-    font-size: clamp(1.12rem, 1.3vw, 2rem);
-  }
-
-  .metaVal {
-    font-size: clamp(0.9rem, 1.04vw, 1.5rem);
-  }
-
-  .bio {
-    font-size: clamp(0.92rem, 1.05vw, 1.4rem);
-  }
-
-  .statRow {
-    grid-template-columns: clamp(110px, 8vw, 160px) 1fr;
-  }
-
-  .statLabel {
-    font-size: clamp(0.84rem, 0.94vw, 1.3rem);
-  }
-
-  .segment {
-    width: clamp(13px, 1vw, 22px);
-    height: clamp(11px, 0.85vw, 18px);
-  }
-}
-
-/* ─── Melee mode overrides (red palette) ────────────────────────── */
-
-:global([data-theme="melee"]) .topBar {
-  border-bottom-color: var(--melee-red);
-}
-
-:global([data-theme="melee"]) .nameBanner {
-  border-left-color: var(--melee-red);
-}
-
-:global([data-theme="melee"]) .segOn {
-  background: var(--melee-red);
-  box-shadow: 0 0 5px rgba(204, 17, 34, 0.55);
+.proof p {
+  max-width: 48ch;
+  font-size: clamp(1.25rem, 1.4vw, 1.7rem);
 }

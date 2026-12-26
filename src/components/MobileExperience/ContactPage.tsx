@@ -1,72 +1,40 @@
+import { LINKS, PREFERRED_RULES } from '../../data/profile.ts'
+import { Icon } from '../Icon/Icon.tsx'
 import styles from './ContactPage.module.css'
+import shared from './MobilePage.module.css'
 
 export function ContactPage() {
   return (
-    <div className={styles.page}>
-      <div className={styles.content}>
-
-        <header className={styles.header}>
-          <span className={styles.headerLabel}>CONTACT</span>
-          <div className={styles.headerAccent} />
-        </header>
-
-        <div className={styles.statusBar}>
-          <div className={styles.statusMain}>
-            <span className={styles.statusPulse} aria-hidden="true">
-              <span className={styles.statusPulseRing} />
-              <span className={styles.statusPulseCore} />
-            </span>
-            <span className={styles.statusText}>SEARCHING FOR OPPONENT…</span>
-          </div>
-          <span className={styles.statusSub}>Open to New Opportunities in Salt Lake City (UT), Chicago (IL), Toronto (ON), Vancouver (BC)</span>
+    <div className={shared.page} data-screen="contact">
+      <div className={shared.content}>
+        <h2 className={shared.heading}>Contact</h2>
+        <p className={styles.search}>Searching for opponent…</p>
+        <p>Available. Open to new opportunities.</p>
+        <div className={styles.links}>
+          {LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              {...(link.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+              <Icon name={link.icon} />
+              <span>
+                <b>{link.label}</b>
+                {link.detail}
+              </span>
+            </a>
+          ))}
         </div>
-
-        <div className={styles.playerCard}>
-          <span className={styles.p1Badge}>P1</span>
-          <div className={styles.playerInfo}>
-            <span className={styles.playerName}>Athavan Elangko</span>
-            <span className={styles.playerTitle}>Product Manager · TPM</span>
-            <span className={styles.playerAvail}>Available</span>
-          </div>
-        </div>
-
-        <div className={styles.contactBtns}>
-          <a
-            href="https://www.linkedin.com/in/athavan-elangko"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.contactBtn}
-          >
-            <span className={styles.contactIcon}>💼</span>
-            LinkedIn
-          </a>
-          <a href="mailto:athavan.elangko@gmail.com" className={styles.contactBtn}>
-            <span className={styles.contactIcon}>✉</span>
-            Email
-          </a>
-          <a
-            href="https://github.com/atgko"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.contactBtn}
-          >
-            <span className={styles.contactIcon}>🐙</span>
-            GitHub
-          </a>
-        </div>
-
-        <p className={styles.desktopNudge}>
-          This arena was built for the Desktop Stage.{' '}
-          Visit{' '}
-          <a href="https://athavan.gg" className={styles.nudgeLink}>athavan.gg</a>
-          {' '}on a larger screen for the full experience.
-        </p>
-
-        <a href="/resume.pdf" download className={styles.downloadBtn}>
-          <span className={styles.downloadIcon}>↓</span>
-          DOWNLOAD RESUME
-        </a>
-
+        <h3 className={styles.rulesHeading}>Preferred rules</h3>
+        <dl className={styles.rules}>
+          {PREFERRED_RULES.map((rule) => (
+            <div key={rule.label}>
+              <dt>{rule.label}</dt>
+              <dd>{rule.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className={styles.nudge}>Visit on a laptop for the full Smash menu.</p>
       </div>
     </div>
   )

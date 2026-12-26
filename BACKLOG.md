@@ -8,109 +8,90 @@ Format per item: short title, what to change, source / when it was raised. Use c
 
 ## Needs your input
 
-For Athavan to review next session (list updated 2026-12-26).
+For Athavan to review (list updated 2026-12-26, after the redesign was built).
 
 ### Questions to answer
 
-- [ ] **1. Which mockup for each page?** Open `design/mockups/index.html`. Ideas can be mixed between options.
-
-  | Page | Options | Claude's pick | Why |
-  |---|---|---|---|
-  | Projects | A Collection, B Stage select, C Results | A | Shows all six at once, and works for projects without screenshots |
-  | Resume | A Vault, B One sheet, C Route | B | Fastest for a recruiter to read |
-  | Contact | A Online menu, B Versus, C Rules | B | You on one side, "Your team here" on the other |
-  | About | A Fighter select, B Challenger, C Move set | C | Replaces the self-rated stat bars with real results |
-
-  - Contact A and B drop the request form; C keeps a one-line version. Is dropping it fine?
-  - The mockups leave out the About stat bars and the project "power" and "level" numbers, because nothing backs them up. Is that fine?
-- [ ] **2. Which photo goes on the About page?** Not the two blue-suit photos (#275 and #277). Until then the current one stays. It replaces `src/assets/personal/fighter.jpg`, which the mobile page also uses.
-- [ ] **3. Should Make Salt Lake and AZ-900 stay on the Resume page?** Neither is in the new base resume. Both are still on the site.
-- [ ] **4. What should these projects say?**
-  - [ ] **Capstone:** still "Coming Soon / TBD", but the degree finished in December 2026.
-  - [ ] **PocketBeane:** says "In Progress"; your project note says it is parked.
-  - [ ] **Signal:** the site says "pharma sales call transcripts"; the resume says "user-interview transcripts".
-  - [ ] **MoMentum:** People's Choice Award at Hack for Humanity, in the resume but not on the site. Add it?
-- [ ] **5. Which job title?** The site says "Product Manager · Technical Program Manager"; the new resume leads with "Technical project manager".
-- [ ] **6. Is the teaching assistant role still current?** The resume says "February 2026 – Present", which the site now uses. The old site entry said February to August 2026.
-- [ ] **7. Which "design with intent" skill did you mean?** Several GitHub projects share the name, so none was installed. Send the link if you still want it.
-- [ ] **8. Which analytics tool for the article?** It must work on launch day. Vercel Web Analytics needs a paid plan for custom events, so check your plan or choose another tool.
-- [ ] **9. What is the article called?** "Pull timing: when should the starter come out?" is a working title.
+- [ ] **1. What is the article called?** Still "Pull timing: when should the starter come out?" on the site. Your draft uses "Do the Blue Jays really pull their starters too early?", which says more about what is inside. The share image waits on this.
+- [ ] **2. Two gaps in the article only you can fill.** Both are marked in your draft (`pull-timing-model/docs/blog-post.md`) and left out of the page for now:
+  - A pull you remember being angry about.
+  - Whether you would have sent Cease back out.
+- [ ] **3. Which decisions go in the "Pull or stay?" cards?** Suggested: Cease on July 8, Cease on August 22, Soriano on September 14. The results file has no range for a single start, so either the model exports one or the cards say "about 5 batters" without a range.
+- [ ] **4. What should PocketBeane say?** The site says "In progress"; your project note says it is parked.
+- [ ] **5. Which job title?** The site says "Product and technical program manager"; the resume leads with "Technical project manager".
+- [ ] **6. Is Chalk described correctly?** The card says "Project manager, team of four", from the capstone PRD. You also made most of the commits, so "Project manager and developer" may be fairer. A demo link or a better screenshot would help: the picture is the rollover preview from the instructor guide.
 
 ### To do
 
-- [ ] **Read the shortened resume bullets** on the Resume page. They were condensed from the December 15 base resume.
-- [ ] **Check the public resume PDF.** It includes your phone number, as the old one did. Supply a version without it if you prefer.
-- [ ] **Try the branch locally** (`feat/site-revamp`, then `npm run dev`): sound button, Blog, `/pull-timing`, About, Contact and Resume.
-- [ ] **Decide when to publish.** Nothing is pushed. Pushing the branch should give a Vercel preview link, which is also where `/pull-timing` and its link preview need checking; merging to `main` goes live.
-- [ ] **Pull-Timing model outputs:** results file format with sample data, the decisions to feature, and the final headline. The article's charts wait on these.
+- [ ] **Try the branch locally** (`feat/site-revamp`, then `npm run dev`): Projects, Resume, Contact, About, `/pull-timing`, and the phone version.
+- [ ] **Send one real message from the Contact page.** It was tested with a stand-in, so no real message was sent. The form no longer asks for a name; check that Formspree still delivers it.
+- [ ] **Read the About strengths and resume one-liners.** They come from the December 15 resume, but the wording is new.
+- [ ] **Check the public resume PDF.** It includes your phone number, as the old one did. It also lists MoMentum, which the site leaves out. Supply another version if you prefer.
+- [ ] **Decide when to publish.** Nothing is pushed. Pushing the branch should give a Vercel preview link, which is where `/pull-timing` and its link preview need checking; merging to `main` goes live.
 
 ---
 
 ## Open
 
-### Redesigns (2026-12-26)
+### Redesign follow-ups
 
-Tools: Impeccable, Hallmark, unslop-anything and Anthropic's frontend-design skill (installed in `~/.claude/skills`). Rule for every page: balance the game language with labels anyone can understand.
-
-- [ ] **Projects.** Find a better way to display projects. Three options to weigh.
-- [ ] **Resume.** Reads as AI-generated and has too many words. Reimagine it on top of the new base resume.
-- [ ] **Contact.** Reads as AI-generated. Keep the four boxes and "Searching for Opponent". The request form takes a lot of space and repeats Email; decide its future as part of the redesign (it stays until then).
-- [ ] **About.** Rethink the page, keeping the "Selected" tag and an unfiltered photo.
-- [ ] **Blog.** Look and feel can follow once the directions above are chosen.
-- [ ] **Mobile pages** follow the chosen directions.
-- [ ] **Score each finished page** with `/unslop-anything review` before it ships.
+- [ ] **Score each finished page** with `/unslop-anything review` before it ships. Only its automatic scan has been run so far, and it raised nothing that needed fixing on the four redesigned pages.
+- [ ] **Blog page look and feel.** Projects, Resume, Contact and About now share one style; Blog still has the older dark one.
+- [ ] **Build Story page** also has the older look, and its version history stops in May 2026.
+- [ ] **Pictures for Pull-Timing and PocketBeane.** Both show a plain "P".
 
 ### Pull-Timing article (`/pull-timing`)
 
-Source: "Portfolio Site Backlog: Pull-Timing article", 2026-12-22, based on the Pull-Timing Model PRD.
+Source: "Portfolio Site Backlog: Pull-Timing article", 2026-12-22, based on the Pull-Timing Model PRD. The page now has the full draft and real results, but stays unlisted until `published` is set in `src/data/posts.ts`.
 
-**Reaching the article**
-
-- [ ] **Finish the share preview.** The page already serves its own title and description. Still needed: the headline chart as the share image, removing "noindex" (happens by itself when `published` is set in `src/data/posts.ts`), and a test share on LinkedIn and Reddit. _Done when: both show the article's title and chart._
-
-**Charts and interactive parts** (blocked on the results file)
-
-- [ ] **30-team league chart.** Batters early or late with intervals, Blue Jays highlighted, close calls visibly different. _Done when: all 30 team names are readable at 375px wide without sideways scrolling._
-- [ ] **"Pull or stay?" cards.** Situation, guess, then reveal the model's view with its interval and what the manager did. Touch, mouse and keyboard; reveal announced to screen readers; one guess per visit; never says a manager was "wrong".
-- [ ] **League history chart**, 2015 to 2025.
-- [ ] **Accessible charts.** Never color alone, a text summary for each, reduced motion respected.
-- [ ] **Load results from a data file.** One small JSON export from the model; no raw pitch data on the site.
-
-**Measuring adoption**
-
-- [ ] **Anonymous analytics.** Article views, first guesses and completed sets of guesses, no personal data. Must work on launch day. _Done when: a full run-through on a phone and a laptop shows up correctly._
-
-**Notices**
-
-- [ ] **Retrosheet notice**, shown prominently if any of its data is used: "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org."
-- [ ] **Source and date on every chart**, plus a line saying this is independent analysis, not an official MLB product.
-- [ ] **Link to the model card** and its known limits.
-- [ ] **No player photos or team logos.**
-
-**Should have**
-
-- [ ] **Project card at launch.** The card is in the list as "In Progress". At launch, change it to "Shipped" and link the article, which needs a new field. _File: `src/data/projects.ts`._
-- [ ] **PocketBeane status** (see "Needs your input").
-- [ ] **Headline chart as an image** for Reddit and LinkedIn, also used as the share image.
+- [ ] **Finish the share preview.** Needs the title, then a 1200 by 630 version of the headline chart, then a test share on LinkedIn and Reddit. "noindex" goes away by itself when `published` is set. _Done when: both show the article's title and chart._
+- [ ] **"Pull or stay?" cards.** Situation, guess, then reveal the model's view and what the manager did. Touch, mouse and keyboard; reveal announced to screen readers; one guess per visit; never says a manager was "wrong". Waits on question 3.
+- [ ] **Bring in the October leverage study?** Finished in the model repo on December 24, not in the article draft.
+- [ ] **Project card at launch.** Change it to "Finished" and link the article, which needs a new field. _File: `src/data/projects.ts`._
 
 **Later, if the first edition does well**
 
 - [ ] Cards for all 30 teams
-- [ ] Reader results: how guesses compared with managers and the model
+- [ ] Reader results: how guesses compared with managers and the model (would need somewhere to store guesses)
 - [ ] Short screen-recorded walkthrough
 - [ ] Second edition after the next completed season
 
 ### Housekeeping
 
 - [ ] **Smash icon SVG is a hand-drawn approximation.** Redraw against an actual reference, or swap to an original icon, if a closer match is wanted. _Source: 2026-05-06 round 2._
-- [ ] **AZ-900 is "In Progress".** Flip to Earned once held, or remove (see "Needs your input"). _Source: code audit 2026-05-11._
+- [ ] **AZ-900.** Off the site for now. Add it back to `src/data/resume.ts` once earned.
+- [ ] **Teaching assistant role** runs into 2027. Close it in `src/data/resume.ts` when it ends.
 - [ ] **Resume PDF freshness.** `/public/resume.pdf` is a static file. Replace it after each career change. _Source: code audit 2026-05-11._
 - [ ] **`MobileGate` is unused.** Replaced by `MobileExperience` in June 2026; the folder can be deleted.
-- [ ] **Three older lint errors** in `HomeMenu`, `useSecretCombo` and `Projects` (refs and state set during render or effects). They predate this round.
+- [ ] **Two older lint errors** in `HomeMenu` and `useSecretCombo`. They predate this round.
 
 ---
 
 ## Done
+
+### 2026-12-26: Redesigned pages and article results (branch `feat/site-revamp`, not live yet)
+
+**Decisions from Athavan**
+
+- Mockups: Projects A, Resume B, Contact C, About C.
+- Make Salt Lake and AZ-900 come off the site for now.
+- The capstone is Chalk. MoMentum stays off, because it is close to the other AI projects.
+- Signal covers both sales calls and product interviews.
+- The teaching assistant role is active until 2027.
+- No "design with intent" skill. No analytics for the article: free options only.
+
+**Built**
+
+- [x] **Projects**: all six in one grid, with plain facts. Power, level, sort and filter are gone. Chalk replaces the "Coming Soon" capstone. _Files: `Projects.tsx`, `src/data/projects.ts`._
+- [x] **Resume**: one sheet, one line per job until opened. A short Tools line was added to the mockup's layout. _Files: `Resume.tsx`, `src/data/resume.ts`._
+- [x] **Contact**: preferred rules, four boxes and a two-field form. _Files: `Contact.tsx`, `useContactForm.ts`._
+- [x] **About**: new photo (#275, cropped only), and four strengths with real results in place of the self-rated stat bars. _Files: `About.tsx`, `src/data/profile.ts`._
+- [x] **Phone pages** follow the same designs. Projects are a grid now instead of a sideways carousel, and the resume download moved from Contact to Resume.
+- [x] **Melee mode** works on the new pages.
+- [x] **Article text and charts**: 30-team chart readable at 375px, plus Blue Jays by season. That replaces the planned league history chart, since the league is always average by definition here. Each chart has a text summary, a numbers table, a source and a date. Includes the Retrosheet notice and links to the code and model card. _Files: `PullTiming.tsx`, `RangeChart/`._
+- [x] **Results come from the model's file**: `npm run data:pull-timing -- "C:/data/pull-timing/results/league.json"`. Only team averages are copied. A test fails if the article's main chart claims stop matching the numbers.
+
+---
 
 ### 2026-12-26: Blog, article route, sound and plain wording (branch `feat/site-revamp`, not live yet)
 

@@ -1,5 +1,6 @@
 @import './fonts.css';
 @import './ssbu-tokens.css';
+@import './screens.css';
 
 *,
 *::before,
@@ -15,6 +16,11 @@ body {
   color: var(--ssbu-white);
   font-family: var(--ssbu-font-body);
   min-height: 100vh;
+}
+
+/* Pages slide in from the right; without this they briefly widen the page */
+body {
+  overflow-x: clip;
 }
 
 h1,

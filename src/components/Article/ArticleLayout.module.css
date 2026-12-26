@@ -108,3 +108,27 @@
   flex-wrap: wrap;
   gap: 0.4rem 1.5rem;
 }
+
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.article :is(th, td) {
+  padding: 0.6rem 0.8rem 0.6rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article tbody th {
+  font-weight: 500;
+}
+
+.article .notice {
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 1rem;
+}

@@ -1,0 +1,79 @@
+.frame {
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr) 54px;
+  height: 100vh;
+  background: #000000;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.frame :where(h1, h2, h3) {
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+:where(.frame) :where(p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.frame) ul {
+  padding: 0;
+  line-height: inherit;
+  list-style: none;
+}
+
+.top {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  padding-right: 16px;
+}
+
+.top > button {
+  align-self: center;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 44px 0 22px;
+  background: var(--main);
+  color: var(--on-main);
+  font: 700 1.5rem/1 var(--ssbu-font-display);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%);
+}
+
+.back:hover {
+  background: var(--pick);
+  color: var(--on-pick);
+  filter: none;
+}
+
+/* The clipped edge would hide an outside outline */
+.top .back:focus-visible {
+  outline: 4px solid #ffffff;
+  outline-offset: -7px;
+}
+
+.stage {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+}
+
+.foot {
+  display: grid;
+  place-items: center;
+  padding: 0 30px;
+  color: #ffffff;
+  text-align: center;
+}

@@ -43,10 +43,10 @@ The result is a portfolio that shows personality and technical execution at the 
 
 | Feature | Description |
 |---|---|
-| 🎮 **Fighter Profile** | About page as a character select screen — stat bars, education, experience, bio |
-| 👻 **Spirit Collection** | Projects as Spirit cards with power ratings, role badges, and status |
-| 🗂 **Archive** | Resume as a Vault archive with a downloadable PDF |
-| 🌐 **Matchmaking Lobby** | Contact page as an Online lobby with live status bar and player card |
+| 🎮 **Fighter Profile** | About page as a move set — four strengths, each backed by a real result |
+| 👻 **Spirit Collection** | All projects in one grid; pick one to see what it does, my role, and its status |
+| 🗂 **Vault** | Resume on one sheet — one line per job until you open it, with a downloadable PDF |
+| 🌐 **Matchmaking Lobby** | Contact page with my preferred rules, four ways to reach me, and a short message form |
 | 📱 **Mobile Unlock Sequence** | Mobile-first experience with a character unlock animation and swipe navigation |
 | 💡 **Idle Swipe Hint** | First-time mobile visitors get a one-time animated finger prompt |
 | 🔗 **athavan.gg** | Custom `.gg` domain — a nod to the game that inspired it |
@@ -61,7 +61,7 @@ Mobile visitors get:
 
 1. **Unlock sequence** — silhouette of the fighter, tap to reveal, white flash transition
 2. **Vertical swipe navigation** — TikTok-style full-screen pages, one per section
-3. **Horizontal project swipe** — Projects page supports left/right swipe through Spirit cards
+3. **Project grid** — all projects on one page; tap one to open its details
 4. **Dot navigation** — top-right corner, tappable to jump directly to any page
 5. **One-time swipe hint** — animated finger prompt appears after 5 seconds of idle on first visit, never again
 
@@ -216,7 +216,7 @@ athavan.gg is one artifact in a broader portfolio built during the University of
 
 - **[Wayfound](https://github.com/atgko/wayfound)** — AI adventure planning agent for the Mountain West
 - **PocketBeane** — AI fantasy sports GM assistant
-- **Faculty AI Best Practices** — capstone project with the David Eccles School of Business
+- **[Chalk](https://github.com/atgko/chalk)** — capstone project: keeps course syllabi current from term to term and drafts course materials
 
 ---
 

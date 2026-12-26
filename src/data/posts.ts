@@ -14,7 +14,7 @@ export const PULL_TIMING: Post = {
   type: 'Analysis',
   topic: 'Baseball',
   summary:
-    'A model that looks at every moment a manager could have pulled the starting pitcher, and estimates how many batters early or late the actual call was.',
+    'I compared about 47,000 baseball starts with what the average manager would have done, to see which teams really pull their pitchers early. My own team turned out to be average.',
   published: null,
 }
 
