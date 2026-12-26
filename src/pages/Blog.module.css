@@ -1,0 +1,116 @@
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.topBar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.48rem 1.25rem;
+  background: var(--switch-bar-bg);
+  border-bottom: 2px solid var(--tile-games);
+  font-family: var(--ssbu-font-display);
+}
+
+.backBtn {
+  padding: 5px 12px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  color: var(--ssbu-white);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.backBtn:hover {
+  border-color: var(--ssbu-gold);
+  color: var(--ssbu-gold);
+  filter: none;
+}
+
+.content {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vh, 5.5rem) 1.25rem 5rem;
+}
+
+.heading {
+  font-size: clamp(2.8rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.intro {
+  margin: 0.9rem 0 2.75rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: inherit;
+}
+
+.entry {
+  display: block;
+  padding: 1.6rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ssbu-white);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0 0 0.5rem;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.9rem;
+}
+
+.meta span:first-child {
+  color: var(--ssbu-gold);
+}
+
+.title {
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.summary {
+  max-width: 62ch;
+  margin: 0.6rem 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.6;
+}
+
+.entryLink:hover {
+  filter: none;
+}
+
+.entryLink:hover .title {
+  color: var(--ssbu-gold);
+}
+
+.backBtn:focus-visible,
+.entryLink:focus-visible,
+.intro a:focus-visible {
+  outline: 2px solid var(--ssbu-gold);
+  outline-offset: 3px;
+}

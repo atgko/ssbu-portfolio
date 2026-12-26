@@ -20,7 +20,7 @@ Most portfolio sites look the same. This one doesn't.
 
 The idea came from seeing Persona 3-themed portfolios circulating on Instagram — developers building sites that replicate a game's UI as a portfolio shell. The execution made the work memorable in a way that a standard `firstname.com` never could.
 
-SSBU was the natural choice. The game's UI has a clear information hierarchy, distinct screen types for different content, and a visual language that's immediately recognizable. Every section of a portfolio — About, Projects, Skills, Resume, Contact — maps cleanly onto a screen that already exists in the game.
+SSBU was the natural choice. The game's UI has a clear information hierarchy, distinct screen types for different content, and a visual language that's immediately recognizable. Every section of a portfolio — About, Projects, Blog, Resume, Contact — maps cleanly onto a screen that already exists in the game.
 
 The result is a portfolio that shows personality and technical execution at the same time.
 
@@ -32,7 +32,7 @@ The result is a portfolio that shows personality and technical execution at the 
 |---|---|---|
 | **Smash** | About | Fighter Select / Character Profile |
 | **Spirits** | Projects | Spirit Collection |
-| **Games & More** | Skills & Experience | Submenu + Match History |
+| **Games & More** | Blog | List of posts; each article is its own page |
 | **Vault** | Resume | Archive Screen |
 | **Online** | Contact | Matchmaking Lobby |
 | **Build Story** | This project | Patch Notes / Dev Log |
@@ -43,9 +43,8 @@ The result is a portfolio that shows personality and technical execution at the 
 
 | Feature | Description |
 |---|---|
-| 🎮 **Fighter Profile** | About page as a character select screen — stat bars, Universe, Series, bio |
+| 🎮 **Fighter Profile** | About page as a character select screen — stat bars, education, experience, bio |
 | 👻 **Spirit Collection** | Projects as Spirit cards with power ratings, role badges, and status |
-| 📋 **Match History** | Experience timeline styled as a game record inside Skills & Experience |
 | 🗂 **Archive** | Resume as a Vault archive with a downloadable PDF |
 | 🌐 **Matchmaking Lobby** | Contact page as an Online lobby with live status bar and player card |
 | 📱 **Mobile Unlock Sequence** | Mobile-first experience with a character unlock animation and swipe navigation |
@@ -157,7 +156,7 @@ npm run build
 │   ├── pages/
 │   │   ├── About.jsx
 │   │   ├── Projects.jsx
-│   │   ├── Skills.jsx
+│   │   ├── Blog.jsx
 │   │   ├── Resume.jsx
 │   │   ├── Contact.jsx
 │   │   └── BuildStory.jsx

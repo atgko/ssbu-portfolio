@@ -21,6 +21,9 @@
 
   --switch-bar-bg: #0a0a0a;
   --switch-bar-fg: #cfcfcf;
+
+  /* Brighter than --ssbu-red so the small cross reads on black */
+  --sound-off: #ff4438;
 }
 
 /* ─── Melee Easter-egg theme (activated via L → R → A → SPACE) ────── */

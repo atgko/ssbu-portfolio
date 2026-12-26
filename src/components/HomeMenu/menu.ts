@@ -40,9 +40,9 @@ export const MENU: readonly MenuItem[] = [
   },
   {
     ssbu: 'Games & More',
-    section: 'Skills',
-    path: '/skills',
-    tagline: 'Skills, tools, and experience.',
+    section: 'Blog',
+    path: '/blog',
+    tagline: 'Notes on what I build and what I find out.',
     area: 'games',
     icon: 'games',
     color: '#2a78ff',

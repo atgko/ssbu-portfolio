@@ -1,0 +1,34 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: -4px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ssbu-white);
+  transition: color var(--ssbu-transition-speed) ease;
+}
+
+.toggle:hover {
+  color: var(--ssbu-gold);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--ssbu-gold);
+  outline-offset: 1px;
+}
+
+.waves,
+.cross {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cross {
+  stroke: var(--sound-off);
+  stroke-width: 2.6;
+}

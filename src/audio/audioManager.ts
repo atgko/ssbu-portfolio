@@ -22,17 +22,35 @@ const MUSIC: Record<Theme, string> = {
 const EFFECT_VOLUME = 0.55
 const MUSIC_VOLUME  = 0.28
 
-class AudioManager {
+const MUTE_KEY = 'soundMuted'
+
+function readMuted(): boolean {
+  try {
+    return localStorage.getItem(MUTE_KEY) === 'true'
+  } catch {
+    return false // Storage can be blocked, e.g. in some private windows
+  }
+}
+
+function saveMuted(muted: boolean): void {
+  try {
+    localStorage.setItem(MUTE_KEY, String(muted))
+  } catch {
+    // The choice still applies to this visit
+  }
+}
+
+export class AudioManager {
   private theme: Theme = 'ssbu'
   private bgMusic: HTMLAudioElement | null = null
   private currentMusicSrc: string | null = null
   private musicUnlocked = false
+  private muted = readMuted()
+  private quiet = false
+  private hasPreloaded = false
   private ctx: AudioContext | null = null
   private buffers = new Map<string, AudioBuffer>()
-
-  constructor() {
-    this.preload()
-  }
+  private listeners = new Set<() => void>()
 
   private getCtx(): AudioContext {
     if (!this.ctx) {
@@ -41,15 +59,13 @@ class AudioManager {
     return this.ctx
   }
 
-  private preload(): void {
-    const paths = new Set<string>()
-    for (const themeEffects of Object.values(EFFECTS)) {
-      for (const path of Object.values(themeEffects)) {
-        paths.add(path)
-      }
-    }
+  /** Called by the portfolio, not on import, so quiet pages never download sounds. */
+  preload(): void {
+    if (this.hasPreloaded) return
+    this.hasPreloaded = true
+    const paths = new Set(Object.values(EFFECTS).flatMap((effects) => Object.values(effects)))
     for (const path of paths) {
-      this.loadBuffer(path).catch(() => {})
+      void this.loadBuffer(path)
     }
   }
 
@@ -65,21 +81,44 @@ class AudioManager {
     }
   }
 
+  // Arrow functions so React's useSyncExternalStore can take them directly.
+  isMuted = (): boolean => this.muted
+
+  subscribe = (listener: () => void): (() => void) => {
+    this.listeners.add(listener)
+    return () => {
+      this.listeners.delete(listener)
+    }
+  }
+
+  setMuted(muted: boolean): void {
+    this.muted = muted
+    saveMuted(muted)
+    // Turning sound on is a click, so the browser now allows music.
+    if (!muted) this.musicUnlocked = true
+    this.syncMusic()
+    this.listeners.forEach((listener) => listener())
+  }
+
+  /** Quiet pages (articles) never play sound, whatever the visitor's setting. */
+  setQuiet(quiet: boolean): void {
+    this.quiet = quiet
+    this.syncMusic()
+  }
+
   setTheme(theme: Theme): void {
     this.theme = theme
-    if (this.musicUnlocked) {
-      this.startMusic(MUSIC[theme])
-    }
+    this.syncMusic()
   }
 
   unlock(): void {
     if (this.musicUnlocked) return
     this.musicUnlocked = true
-    this.getCtx().resume().catch(() => {})
-    this.startMusic(MUSIC[this.theme])
+    this.syncMusic()
   }
 
   playEffect(type: EffectType): void {
+    if (this.muted || this.quiet) return
     const path = EFFECTS[this.theme][type]
     const ctx = this.getCtx()
     if (ctx.state === 'suspended') {
@@ -102,8 +141,19 @@ class AudioManager {
     }
   }
 
+  private syncMusic(): void {
+    if (this.musicUnlocked && !this.muted && !this.quiet) {
+      this.startMusic(MUSIC[this.theme])
+    } else {
+      this.bgMusic?.pause()
+    }
+  }
+
   private startMusic(src: string): void {
-    if (this.currentMusicSrc === src && this.bgMusic && !this.bgMusic.paused) return
+    if (this.bgMusic && this.currentMusicSrc === src) {
+      if (this.bgMusic.paused) this.bgMusic.play().catch(() => {})
+      return
+    }
     if (this.bgMusic) {
       this.bgMusic.pause()
       this.bgMusic.src = ''

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { audioManager } from '../../audio/audioManager.ts'
+import { SoundToggle } from '../SoundToggle/SoundToggle.tsx'
 import styles from './PressStart.module.css'
 
 // Module-level flag: resets to false on every page load/refresh,
@@ -50,6 +51,8 @@ export function PressStart() {
     if (!visible || dismissing) return
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Tab') return
+      const isOnSoundToggle = e.target instanceof Element && e.target.closest('[data-sound-toggle]')
+      if (isOnSoundToggle && (e.key === 'Enter' || e.key === ' ')) return
       e.preventDefault()
       dismiss()
     }
@@ -72,19 +75,25 @@ export function PressStart() {
   if (!visible) return null
 
   return (
-    <button
-      ref={buttonRef}
-      type="button"
-      className={`${styles.overlay} ${dismissing ? styles.dismissing : ''}`}
-      onClick={dismiss}
-      onTouchStart={dismiss}
-      aria-label="Press Start to enter the portfolio"
-    >
-      <h1 className={styles.title}>
-        Athavan <em>Elangko</em>
-      </h1>
-      <p className={styles.prompt}>Press Start</p>
-      <p className={styles.hint}>Press any key · Click · Tap</p>
-    </button>
+    <>
+      <button
+        ref={buttonRef}
+        type="button"
+        className={`${styles.overlay} ${dismissing ? styles.dismissing : ''}`}
+        onClick={dismiss}
+        onTouchStart={dismiss}
+        aria-label="Press Start to enter the portfolio"
+      >
+        <h1 className={styles.title}>
+          Athavan <em>Elangko</em>
+        </h1>
+        <p className={styles.prompt}>Press Start</p>
+        <p className={styles.hint}>Press any key · Click · Tap</p>
+      </button>
+      {/* Lets visitors mute before the first sound plays */}
+      <div className={styles.sound}>
+        <SoundToggle />
+      </div>
+    </>
   )
 }

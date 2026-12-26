@@ -1,0 +1,58 @@
+/* Served from this site, and the first-screen weights are preloaded in index.html,
+   so text never appears in a fallback font and then changes size. */
+
+@font-face {
+  font-family: 'Rajdhani';
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+  src: url('../assets/fonts/rajdhani-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Rajdhani';
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+  src: url('../assets/fonts/rajdhani-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Rajdhani';
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  src: url('../assets/fonts/rajdhani-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Exo 2';
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url('../assets/fonts/exo-2-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Exo 2';
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+  src: url('../assets/fonts/exo-2-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Exo 2';
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+  src: url('../assets/fonts/exo-2-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bebas Neue';
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url('../assets/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');
+}

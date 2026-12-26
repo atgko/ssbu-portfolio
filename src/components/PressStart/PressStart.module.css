@@ -23,6 +23,13 @@
   width: 100%;
 }
 
+.sound {
+  position: fixed;
+  top: 0.45rem;
+  right: 1.25rem;
+  z-index: 1001;
+}
+
 .overlay:focus-visible {
   outline: none;
 }

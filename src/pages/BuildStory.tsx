@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { StarsBackground } from '../components/StarsBackground/StarsBackground.tsx'
+import { SoundToggle } from '../components/SoundToggle/SoundToggle.tsx'
 import { audioManager } from '../audio/audioManager.ts'
 import styles from './BuildStory.module.css'
 
@@ -88,6 +89,7 @@ export function BuildStory() {
           <Link to="/projects" className={styles.backBtn} onClick={() => audioManager.playEffect('back')}>← PROJECTS</Link>
           <span className={styles.screenTitle}>PATCH NOTES</span>
           <span className={styles.buildBadge}>BUILD</span>
+          <SoundToggle />
         </header>
 
         {/* ── Scrollable content ── */}

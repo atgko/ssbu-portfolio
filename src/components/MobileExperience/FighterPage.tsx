@@ -49,7 +49,7 @@ export function FighterPage() {
         <div className={styles.metaBox}>
           <span className={styles.metaLine}>M.S. Information Systems · University of Utah</span>
           <span className={styles.metaLine}>8+ Years · Banking &amp; Fintech</span>
-          <span className={[styles.metaLine, styles.metaAvail].join(' ')}>Available Jan 2027</span>
+          <span className={[styles.metaLine, styles.metaAvail].join(' ')}>Available</span>
         </div>
 
         <div className={styles.divider} />

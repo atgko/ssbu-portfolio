@@ -4,12 +4,13 @@ import { StarsBackground } from '../StarsBackground/StarsBackground.tsx'
 import { UnlockScreen } from './UnlockScreen.tsx'
 import { FighterPage } from './FighterPage.tsx'
 import { ProjectsPage } from './ProjectsPage.tsx'
-import { SkillsPage } from './SkillsPage.tsx'
+import { BlogPage } from './BlogPage.tsx'
 import { ResumePage } from './ResumePage.tsx'
 import { ContactPage } from './ContactPage.tsx'
 import styles from './MobileExperience.module.css'
 
 const TOTAL_PAGES = 5
+const SCROLL_EDGE_PX = 4
 
 function DotNav({ current, onDotClick }: { current: number; onDotClick: (i: number) => void }) {
   return (
@@ -47,6 +48,8 @@ export function MobileExperience() {
 
   const touchStartY = useRef(0)
   const touchStartX = useRef(0)
+  const trackRef = useRef<HTMLDivElement | null>(null)
+  const canScrollAtStart = useRef({ up: false, down: false })
   const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   function goToPage(page: number) {
@@ -94,6 +97,11 @@ export function MobileExperience() {
     if (!t) return
     touchStartY.current = t.clientY
     touchStartX.current = t.clientX
+    const page = trackRef.current?.children[currentPage]
+    canScrollAtStart.current = {
+      up: !!page && page.scrollTop > SCROLL_EDGE_PX,
+      down: !!page && page.scrollHeight - page.clientHeight - page.scrollTop > SCROLL_EDGE_PX,
+    }
   }
 
   function handleTouchEnd(e: React.TouchEvent) {
@@ -104,6 +112,9 @@ export function MobileExperience() {
 
     if (Math.abs(deltaX) > Math.abs(deltaY)) return
     if (Math.abs(deltaY) < 50) return
+
+    // Tall pages scroll first; only a swipe that starts at the edge changes page.
+    if (deltaY > 0 ? canScrollAtStart.current.down : canScrollAtStart.current.up) return
 
     cancelHint()
     goToPage(deltaY > 0 ? currentPage + 1 : currentPage - 1)
@@ -138,6 +149,7 @@ export function MobileExperience() {
           <StarsBackground />
 
           <div
+            ref={trackRef}
             className={styles.track}
             style={{ transform: `translateY(calc(-${currentPage} * 100svh))` }}
             onTouchStart={handleTouchStart}
@@ -145,7 +157,7 @@ export function MobileExperience() {
           >
             <FighterPage />
             <ProjectsPage />
-            <SkillsPage />
+            <BlogPage />
             <ResumePage />
             <ContactPage />
           </div>

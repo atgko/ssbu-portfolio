@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { StarsBackground } from '../components/StarsBackground/StarsBackground.tsx'
+import { SoundToggle } from '../components/SoundToggle/SoundToggle.tsx'
 import { audioManager } from '../audio/audioManager.ts'
 import styles from './Projects.module.css'
 
@@ -112,6 +113,7 @@ export function Projects() {
           <Link to="/" className={styles.backBtn} onClick={() => audioManager.playEffect('back')}>← MAIN MENU</Link>
           <span className={styles.screenTitle}>SPIRIT COLLECTION</span>
           <span className={styles.p1Badge}>P1</span>
+          <SoundToggle />
         </header>
 
         {/* ── Main content ── */}

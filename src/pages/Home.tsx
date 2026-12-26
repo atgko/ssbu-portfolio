@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { HomeMenu } from '../components/HomeMenu/HomeMenu.tsx'
 import { MENU } from '../components/HomeMenu/menu.ts'
 import { PressStart } from '../components/PressStart/PressStart.tsx'
+import { SoundToggle } from '../components/SoundToggle/SoundToggle.tsx'
 import { StarsBackground } from '../components/StarsBackground/StarsBackground.tsx'
 import styles from './Home.module.css'
 
@@ -45,6 +46,7 @@ export function Home() {
           <span className={styles.topRight}>
             <span>P1</span>
             <span className={styles.battery} aria-hidden="true" />
+            <SoundToggle />
           </span>
         </header>
 

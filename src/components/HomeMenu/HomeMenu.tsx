@@ -63,7 +63,8 @@ function MenuIcon({ kind, className }: { kind: MenuItem['icon']; className?: str
     case 'games':
       return (
         <svg {...common} strokeWidth="2">
-          <path d="M14.7 6.3a4 4 0 015.7 5.1l-2-2 -2 2 2 2a4 4 0 01-5.7-5.1l-7.5 7.5a2.1 2.1 0 103 3l7.5-7.5z" />
+          <path d="M4 20l1.2-4.6L16.4 4.2a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.6 18.8 4 20z" />
+          <path d="M14.2 6.4l3.4 3.4" />
         </svg>
       )
     case 'vault':

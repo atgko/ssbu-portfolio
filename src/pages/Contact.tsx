@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { StarsBackground } from '../components/StarsBackground/StarsBackground.tsx'
+import { SoundToggle } from '../components/SoundToggle/SoundToggle.tsx'
 import { audioManager } from '../audio/audioManager.ts'
 import styles from './Contact.module.css'
 
@@ -141,6 +142,7 @@ export function Contact() {
           <Link to="/" className={styles.backBtn} onClick={() => audioManager.playEffect('back')}>← MAIN MENU</Link>
           <span className={styles.screenTitle}>ONLINE</span>
           <span className={styles.p1Badge}>P1</span>
+          <SoundToggle />
         </header>
 
         {/* ── Matchmaking status bar ── */}
@@ -165,7 +167,7 @@ export function Contact() {
           </div>
           <div className={styles.playerStatus}>
             <span className={styles.statusDot} />
-            Available Jan 2027
+            Available
           </div>
         </div>
 
@@ -174,17 +176,17 @@ export function Contact() {
           <span className={styles.rulesLabel}>Preferred Rules</span>
           <span className={styles.rulesVDivider} />
           <div className={styles.rulesRow}>
-            <span className={styles.ruleKey}>Stock</span>
+            <span className={styles.ruleKey}>Looking for</span>
             <span className={styles.ruleVal}>Full-time</span>
             <span className={styles.ruleDot}>·</span>
-            <span className={styles.ruleKey}>Stage</span>
-            <span className={styles.ruleVal}>Salt Lake City (UT), Chicago (IL), Toronto (ON), Vancouver (BC)</span>
+            <span className={styles.ruleKey}>Location</span>
+            <span className={styles.ruleVal}>Salt Lake City, Chicago, Toronto, Vancouver</span>
             <span className={styles.ruleDot}>·</span>
-            <span className={styles.ruleKey}>Items</span>
-            <span className={styles.ruleVal}>Remote-friendly</span>
+            <span className={styles.ruleKey}>Remote</span>
+            <span className={styles.ruleVal}>Open to remote</span>
             <span className={styles.ruleDot}>·</span>
-            <span className={styles.ruleKey}>FS Meter</span>
-            <span className={styles.ruleVal}>Open to Relocation</span>
+            <span className={styles.ruleKey}>Relocation</span>
+            <span className={styles.ruleVal}>Open to relocation</span>
           </div>
         </div>
 

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Link, useNavigate } from 'react-router-dom'
 import { StarsBackground } from '../components/StarsBackground/StarsBackground.tsx'
+import { SoundToggle } from '../components/SoundToggle/SoundToggle.tsx'
 import { audioManager } from '../audio/audioManager.ts'
 import fighterImg from '../assets/personal/fighter.jpg'
 import styles from './About.module.css'
@@ -66,6 +67,7 @@ export function About() {
         <Link to="/" className={styles.backBtn} onClick={() => audioManager.playEffect('back')}>← MAIN MENU</Link>
         <span className={styles.screenTitle}>FIGHTER SELECT</span>
         <span className={styles.p1Badge}>P1</span>
+        <SoundToggle />
       </header>
 
       <section className={styles.stage} aria-label="Fighter profile">
@@ -80,9 +82,6 @@ export function About() {
             alt="Athavan"
             className={styles.fighterImage}
           />
-          <div className={styles.spotlight} aria-hidden="true" />
-          <div className={styles.scanlines} aria-hidden="true" />
-          <div className={styles.platform} aria-hidden="true" />
           <div className={styles.selectedBadge} aria-hidden="true">SELECTED</div>
         </motion.div>
 
@@ -102,9 +101,9 @@ export function About() {
           </p>
 
           <dl className={styles.metaBox}>
-            <dt className={styles.metaKey}>UNIVERSE</dt>
+            <dt className={styles.metaKey}>EDUCATION</dt>
             <dd className={styles.metaVal}>University of Utah, M.S. Information Systems</dd>
-            <dt className={styles.metaKey}>SERIES</dt>
+            <dt className={styles.metaKey}>EXPERIENCE</dt>
             <dd className={styles.metaVal}>Banking &amp; Fintech · 8+ Years</dd>
           </dl>
 

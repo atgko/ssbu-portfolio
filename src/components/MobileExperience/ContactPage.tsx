@@ -26,7 +26,7 @@ export function ContactPage() {
           <div className={styles.playerInfo}>
             <span className={styles.playerName}>Athavan Elangko</span>
             <span className={styles.playerTitle}>Product Manager · TPM</span>
-            <span className={styles.playerAvail}>Available Jan 2027</span>
+            <span className={styles.playerAvail}>Available</span>
           </div>
         </div>
 

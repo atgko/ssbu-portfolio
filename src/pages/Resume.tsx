@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useNavigate } from 'react-router-dom'
 import { StarsBackground } from '../components/StarsBackground/StarsBackground.tsx'
 import { audioManager } from '../audio/audioManager.ts'
+import { SoundToggle } from '../components/SoundToggle/SoundToggle.tsx'
+import { CERTIFICATIONS, EDUCATION, EXPERIENCE, SKILL_GROUPS } from '../data/resume.ts'
 import styles from './Resume.module.css'
 
 type SectionId = 'experience' | 'education' | 'certifications' | 'skills'
@@ -13,201 +15,20 @@ interface VaultSection {
   label: string
   icon: string
   color: string
-  count: string
-}
-
-interface ExperienceItem {
-  id: string
-  title: string
-  org: string
-  period: string
-  location: string
-  bullets: string[]
-  color: string
-}
-
-interface EducationItem {
-  id: string
-  degree: string
-  institution: string
-  school: string
-  period: string
-  notes: string
-}
-
-interface CertItem {
-  id: string
-  name: string
-  code: string
-  issuer: string
-  status: 'Earned' | 'In Progress'
-  year: string
-  color: string
-}
-
-interface SkillGroup {
-  label: string
-  color: string
-  skills: string[]
+  count: number
 }
 
 const VAULT_SECTIONS: VaultSection[] = [
-  { id: 'experience',     label: 'Experience',     icon: '⚔',  color: '#2a78ff', count: '5' },
-  { id: 'education',      label: 'Education',      icon: '◎', color: '#22aa55', count: '2' },
-  { id: 'certifications', label: 'Certifications', icon: '★',  color: '#f5c518', count: '5' },
-  { id: 'skills',         label: 'Skills',         icon: '◈',  color: '#d4377d', count: '6' },
-]
-
-const EXPERIENCE_ITEMS: ExperienceItem[] = [
-  {
-    id: 'td-sm',
-    title: 'Scrum Master, Wealth Management',
-    org: 'TD',
-    period: 'March 2024 – Present',
-    location: 'Toronto, ON',
-    bullets: [
-      'Launched and coached four agile product teams within TD Wealth\'s Acquisition product group, supporting ~$100M in annual net asset growth',
-      'Reduced release cycle time by ~25–30% by improving backlog prioritization, restructuring Jira workflows, and implementing roadmap tracking in Confluence',
-      'Led quarterly PI planning sessions for 40+ stakeholders across Financial Planning, Insurance, and Private Banking',
-      'Enabled delivery of ~15 digital features annually and 2–3 production releases per quarter',
-    ],
-    color: '#2a78ff',
-  },
-  {
-    id: 'make-slc',
-    title: 'Event Committee Chair',
-    org: 'Make Salt Lake',
-    period: 'Jan 2026 – Jul 2026',
-    location: 'Salt Lake City, UT',
-    bullets: [
-      'Coordinate planning and execution of monthly makerspace programming, supporting multi-session events (4+ concurrent classes) with ~60+ attendees.',
-      'Lead biweekly planning meetings, aligning volunteers on timelines, logistics, and event delivery readiness across recurring programming.',
-      'Manage on-site event operations and attendee experience, ensuring smooth coordination across volunteers and participants.',
-      'Track schedules, resource needs, and execution readiness across upcoming events to support consistent program delivery.',
-    ],
-    color: '#e86b1a',
-  },
-  {
-    id: 'td-pm',
-    title: 'Project Manager, Wealth Management',
-    org: 'TD',
-    period: 'April 2022 – March 2024',
-    location: 'Toronto, ON',
-    bullets: [
-      'Delivered 3–4 concurrent enterprise technology initiatives totaling $3M+ supporting regulatory modernization and wealth data platform enhancements',
-      'Directed cross-functional delivery teams across Canada and the U.S., coordinating engineering, data, finance, HR, and vendor partners',
-      'Led delivery of a regulatory modernization program (OFI) impacting front-end and back-end systems to meet year-end compliance deadlines',
-      'Managed discovery and planning for a $700K variable compensation platform modernization and a $4M data platform enhancement program',
-    ],
-    color: '#22aa55',
-  },
-  {
-    id: 'td-pa',
-    title: 'Project Analyst, Wealth Management',
-    org: 'TD',
-    period: 'April 2019 – April 2022',
-    location: 'Toronto, ON',
-    bullets: [
-      'Managed financial planning and resource forecasting for a $20M+ enterprise data strategy portfolio spanning ~12 projects',
-      'Produced monthly portfolio analytics and forecasts informing hiring plans, prioritization, and risk mitigation',
-      'Developed PMO governance artifacts, reporting dashboards, and executive steering committee presentations',
-    ],
-    color: '#f5c518',
-  },
-  {
-    id: 'rbc',
-    title: 'Project Coordinator, Finance IT',
-    org: 'RBC',
-    period: 'December 2019 – April 2022',
-    location: 'Toronto, ON',
-    bullets: [
-      'Supported delivery of data strategy initiatives by managing financial forecasts, tracking milestones, and maintaining PMO governance artifacts',
-      'Designed an intake workflow for the data modeling team, improving throughput and reducing manual effort',
-    ],
-    color: '#cc2200',
-  },
-]
-
-const EDUCATION_ITEMS: EducationItem[] = [
-  {
-    id: 'ms-msis',
-    degree: 'Master of Science in Information Systems',
-    institution: 'University of Utah',
-    school: 'David Eccles School of Business',
-    period: 'December 2026',
-    notes: 'Salt Lake City, UT',
-  },
-  {
-    id: 'uoft-bsc',
-    degree: 'Honors Bachelor of Science',
-    institution: 'University of Toronto',
-    school: 'Computer Science and Statistics',
-    period: 'May 2016',
-    notes: 'Toronto, ON',
-  },
-]
-
-const CERT_ITEMS: CertItem[] = [
-  {
-    id: 'pmp',
-    name: 'Project Management Professional',
-    code: 'PMP',
-    issuer: 'PMI',
-    status: 'Earned',
-    year: '',
-    color: '#2a78ff',
-  },
-  {
-    id: 'cspo',
-    name: 'Certified Scrum Product Owner',
-    code: 'CSPO',
-    issuer: 'Scrum Alliance',
-    status: 'Earned',
-    year: '',
-    color: '#22aa55',
-  },
-  {
-    id: 'safe',
-    name: 'Certified SAFe 6 Scrum Master',
-    code: 'SAFe 6',
-    issuer: 'Scaled Agile',
-    status: 'Earned',
-    year: '',
-    color: '#f5c518',
-  },
-  {
-    id: 'lssgb',
-    name: 'Lean Six Sigma Green Belt',
-    code: 'LSSGB',
-    issuer: 'IASSC',
-    status: 'Earned',
-    year: '',
-    color: '#efa322',
-  },
-  {
-    id: 'azure',
-    name: 'Azure Fundamentals',
-    code: 'AZ-900',
-    issuer: 'Microsoft',
-    status: 'In Progress',
-    year: '',
-    color: '#6c3ad1',
-  },
-]
-
-const SKILL_GROUPS: SkillGroup[] = [
-  { label: 'Product',  color: '#2a78ff', skills: ['Product Roadmapping', 'Backlog Prioritization', 'PI Planning', 'Stakeholder Mgmt', 'Go-to-Market'] },
-  { label: 'Agile',    color: '#22aa55', skills: ['Scrum Master', 'SAFe 6', 'Sprint Planning', 'Jira', 'Confluence', 'PI Planning'] },
-  { label: 'Data',     color: '#f5c518', skills: ['SQL', 'Relational DB Design', 'Data Modelling', 'Python (OOP)', 'Tableau', 'R'] },
-  { label: 'Execution',color: '#efa322', skills: ['SDLC', 'Program Governance', 'Risk Mgmt', 'Lean Six Sigma', 'PMO', 'Process Improvement'] },
-  { label: 'Cloud',    color: '#6c3ad1', skills: ['Azure Fundamentals (in progress)', 'Azure Portal', 'Cloud Concepts'] },
-  { label: 'Delivery', color: '#d4377d', skills: ['Requirements Analysis', 'Cross-functional Leadership', 'Executive Reporting', 'Dependency Mgmt'] },
+  { id: 'experience',     label: 'Experience',     icon: '⚔',  color: '#2a78ff', count: EXPERIENCE.length },
+  { id: 'education',      label: 'Education',      icon: '◎', color: '#22aa55', count: EDUCATION.length },
+  { id: 'certifications', label: 'Certifications', icon: '★',  color: '#f5c518', count: CERTIFICATIONS.length },
+  { id: 'skills',         label: 'Skills',         icon: '◈',  color: '#d4377d', count: SKILL_GROUPS.length },
 ]
 
 function ExperienceSection() {
   return (
     <div className={styles.sectionContent}>
-      {EXPERIENCE_ITEMS.map((item, i) => (
+      {EXPERIENCE.map((item, i) => (
         <motion.div
           key={item.id}
           className={styles.expCard}
@@ -242,7 +63,7 @@ function ExperienceSection() {
 function EducationSection() {
   return (
     <div className={styles.sectionContent}>
-      {EDUCATION_ITEMS.map((item, i) => (
+      {EDUCATION.map((item, i) => (
         <motion.div
           key={item.id}
           className={styles.eduCard}
@@ -257,7 +78,7 @@ function EducationSection() {
             {item.school && <div className={styles.eduCardSchool}>{item.school}</div>}
             <div className={styles.eduCardMeta}>
               {item.period && <span className={styles.eduCardPeriod}>{item.period}</span>}
-              {item.notes && <span className={styles.eduCardNotes}>{item.notes}</span>}
+              <span className={styles.eduCardNotes}>{item.location}</span>
             </div>
           </div>
         </motion.div>
@@ -269,7 +90,7 @@ function EducationSection() {
 function CertificationsSection() {
   return (
     <div className={styles.sectionContent}>
-      {CERT_ITEMS.map((item, i) => (
+      {CERTIFICATIONS.map((item, i) => (
         <motion.div
           key={item.id}
           className={styles.certCard}
@@ -283,7 +104,7 @@ function CertificationsSection() {
           </div>
           <div className={styles.certInfo}>
             <span className={styles.certName}>{item.name}</span>
-            <span className={styles.certIssuer}>{item.issuer}{item.year ? ` · ${item.year}` : ''}</span>
+            <span className={styles.certIssuer}>{item.issuer}</span>
           </div>
           <div
             className={styles.certStatus}
@@ -405,6 +226,7 @@ export function Resume() {
             >
               ↓ DOWNLOAD PDF
             </a>
+            <SoundToggle />
           </div>
         </header>
 
