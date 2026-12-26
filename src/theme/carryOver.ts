@@ -4,12 +4,14 @@ import styles from './carryOver.module.css'
 
 const EASE = 'cubic-bezier(0.3, 0.7, 0.15, 1)'
 const STAGGER_MS = 40
-const SETTLE_MS = 160
-const LATE_MS = 350
+const LATE_IN_MS = 350
+const LATE_OUT_MS = 180
 /** Same points in both shapes, so the browser can morph between them. */
 const SHAPE: Record<Theme, string> = {
-  ssbu: 'polygon(0px 0, 100% 0, 100% 62%, calc(100% - 0px) 100%, 0 100%, 0 50%)',
-  melee: 'polygon(26px 0, 100% 0, 100% 62%, calc(100% - 26px) 100%, 0 100%, 0 50%)',
+  // Reaches past the tile, to keep the ring around the selected one
+  ssbu: 'polygon(-12px -12px, calc(100% + 12px) -12px, calc(100% + 12px) 62%, calc(100% + 12px) calc(100% + 12px), -12px calc(100% + 12px), -12px 50%)',
+  melee:
+    'polygon(26px 0px, calc(100% + 0px) 0px, calc(100% + 0px) 62%, calc(100% - 26px) calc(100% + 0px), 0px calc(100% + 0px), 0px 50%)',
 }
 
 const parts = (world: Element, name: string) => [
@@ -29,8 +31,8 @@ const itemLook = (item: Element, theme: Theme) => ({
 
 const labelLook = (label: Element) => {
   const { left, top, height } = label.getBoundingClientRect()
-  const { fontSize, color } = getComputedStyle(label)
-  return { left: `${left}px`, top: `${top + height / 2}px`, fontSize, color }
+  const { fontSize, color, textShadow } = getComputedStyle(label)
+  return { left: `${left}px`, top: `${top + height / 2}px`, fontSize, color, textShadow }
 }
 
 const emblemLook = (emblem: Element) => {
@@ -38,11 +40,26 @@ const emblemLook = (emblem: Element) => {
   return { ...box(emblem), borderWidth: borderTopWidth, borderColor: borderTopColor, boxShadow }
 }
 
+/** A copy of the item without its label, to ride along inside a stand-in. */
+function skin(item: HTMLElement, theme: Theme) {
+  const copy = item.cloneNode(true) as HTMLElement
+  copy.querySelectorAll('[data-carry="label"]').forEach((label) => {
+    ;(label as HTMLElement).style.visibility = 'hidden'
+  })
+  copy.removeAttribute('data-carry')
+  const holder = document.createElement('div')
+  holder.className = styles.skin ?? ''
+  holder.dataset.theme = theme
+  holder.append(copy)
+  return holder
+}
+
 function look(world: HTMLElement, theme: Theme) {
   const emblem = parts(world, 'emblem')[0]!
   const labels = parts(world, 'label')
   return {
     items: parts(world, 'item').map((item) => itemLook(item, theme)),
+    skins: parts(world, 'item').map((item) => skin(item, theme)),
     labels: labels.map(labelLook),
     names: labels.map((label) => label.textContent ?? ''),
     font: getComputedStyle(labels[0]!).fontFamily,
@@ -62,6 +79,8 @@ function add(parent: HTMLElement, className: string | undefined, text = '') {
 /**
  * Turns one home menu into the other. Stand-ins for the tiles, their labels and the emblem travel
  * from where they are to where they will be, while the new menu opens in a circle behind them.
+ * Each starts as an exact copy of the old item and ends as one of the new, so the real ones can be
+ * hidden and shown in a single frame. Fading them instead left after-images.
  * `apply` changes the theme; both menus are always laid out, so both ends can be measured.
  */
 export async function carryOver(
@@ -91,9 +110,14 @@ export async function carryOver(
   const fadeOut = [{ opacity: 1 }, { opacity: 0 }]
   const hidden = [{ opacity: 0 }, { opacity: 0 }]
 
-  start.items.forEach((item, i) =>
-    play(add(flight, styles.item), [item, end.items[i]!], ms, i * STAGGER_MS),
-  )
+  start.items.forEach((item, i) => {
+    const standIn = add(flight, styles.item)
+    const [oldSkin, newSkin] = [start.skins[i]!, end.skins[i]!]
+    standIn.append(oldSkin, newSkin)
+    play(standIn, [item, end.items[i]!], ms, i * STAGGER_MS)
+    play(oldSkin, fadeOut, ms * 0.35, i * STAGGER_MS, 'linear')
+    play(newSkin, fadeIn, ms * 0.45, ms * 0.35 + i * STAGGER_MS, 'linear')
+  })
   const labels = start.labels.map((label, i) => {
     const element = add(flight, styles.label, start.names[i])
     element.style.fontFamily = start.font
@@ -111,14 +135,12 @@ export async function carryOver(
   play(oldLogo!, fadeOut, ms * 0.6)
   play(newLogo!, fadeIn, ms * 0.6)
 
-  parts(leaving, 'item').forEach((item) => play(item, fadeOut, 120, 0, 'linear'))
-  const standIns = [
-    ...parts(leaving, 'emblem'),
-    ...parts(coming, 'item'),
-    ...parts(coming, 'emblem'),
-  ]
-  standIns.forEach((el) => play(el, hidden, ms))
-  parts(coming, 'late').forEach((el) => play(el, fadeIn, LATE_MS, ms - 100))
+  for (const world of [leaving, coming]) {
+    const real = [...parts(world, 'item'), ...parts(world, 'emblem')]
+    real.forEach((el) => play(el, hidden, ms))
+  }
+  parts(leaving, 'late').forEach((el) => play(el, fadeOut, LATE_OUT_MS, 0, 'linear'))
+  parts(coming, 'late').forEach((el) => play(el, fadeIn, LATE_IN_MS, ms - 200))
 
   const center = `${parseFloat(start.emblem.left) + parseFloat(start.emblem.width) / 2}px ${
     parseFloat(start.emblem.top) + parseFloat(start.emblem.height) / 2
@@ -133,9 +155,6 @@ export async function carryOver(
 
   try {
     await Promise.all(running.map((animation) => animation.finished))
-    running.forEach((animation) => animation.cancel())
-    // Fade the stand-ins out over the real thing, so borders do not pop in
-    await flight.animate(fadeOut, { duration: SETTLE_MS, fill: 'forwards' }).finished
   } finally {
     timers.forEach((timer) => window.clearTimeout(timer))
     running.forEach((animation) => animation.cancel())
@@ -146,11 +165,16 @@ export async function carryOver(
   }
 }
 
+let isWarm = false
+
 /**
  * Draws the Melee menu once behind the Ultimate one. In the mockup, the first switch froze for
  * about 600 ms without this. It helps most of the time, not always (see BACKLOG.md).
  */
 export async function warmUp(worlds: HTMLElement): Promise<void> {
+  // Only once per visit: on later returns the Ultimate menu is still fading in, and this would show through
+  if (isWarm) return
+  isWarm = true
   await document.fonts.ready
   const melee = worlds.querySelector<HTMLElement>('[data-world="melee"]')
   if (!melee || worlds.inert || document.documentElement.dataset.theme === 'melee') return

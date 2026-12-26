@@ -6,7 +6,6 @@ import {
   CERTIFICATIONS,
   EDUCATION,
   EXPERIENCE,
-  FEATURED_JOB_ID,
   RESUME_SUMMARY,
   TOOLS,
   type ExperienceItem,
@@ -15,7 +14,7 @@ import styles from './Resume.module.css'
 
 function Job({ job }: { job: ExperienceItem }) {
   return (
-    <details className={styles.job} open={job.id === FEATURED_JOB_ID}>
+    <details className={styles.job}>
       <summary onClick={() => audioManager.playEffect('forward')}>
         <h2>
           {job.title}, {job.org}

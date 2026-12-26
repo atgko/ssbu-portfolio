@@ -1,37 +1,37 @@
+import { useEffect, useState } from 'react'
+import { audioManager } from '../audio/audioManager.ts'
 import { Icon } from '../components/Icon/Icon.tsx'
 import { ScreenFrame } from '../components/ScreenFrame/ScreenFrame.tsx'
-import { HOME_BASE, LINKS, PREFERRED_RULES } from '../data/profile.ts'
-import { useContactForm, type FormStatus } from '../hooks/useContactForm.ts'
+import { EMAIL, LINKS, PREFERRED_RULES } from '../data/profile.ts'
 import styles from './Contact.module.css'
 
-const STATUS_TEXT: Record<FormStatus, string> = {
-  idle: '',
-  sending: '',
-  sent: 'Message sent. I’ll reply by email.',
-  error: 'That didn’t send. Please email me instead.',
-}
+const COPIED_MS = 2500
 
-function ContactForm() {
-  const { status, handleSubmit } = useContactForm()
+/** For visitors whose computer has no mail app, where the Email button does nothing. */
+function CopyEmail() {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const label = { idle: 'Copy address', copied: 'Copied', failed: `Copy it here: ${EMAIL}` }[status]
+
+  useEffect(() => {
+    if (status !== 'copied') return
+    const timer = window.setTimeout(() => setStatus('idle'), COPIED_MS)
+    return () => window.clearTimeout(timer)
+  }, [status])
+
+  async function copy() {
+    audioManager.playEffect('forward')
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setStatus('copied')
+    } catch {
+      setStatus('failed')
+    }
+  }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
-      <label>
-        Your email
-        <input name="email" type="email" autoComplete="email" required />
-      </label>
-      <label>
-        Message
-        <input name="message" type="text" required />
-      </label>
-      <input name="_gotcha" type="text" className={styles.trap} tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <button type="submit" className="btn" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending' : 'Send'}
-      </button>
-      <p className={styles.status} role="status">
-        {STATUS_TEXT[status]}
-      </p>
-    </form>
+    <button type="button" className={`btn ${styles.copy}`} onClick={copy} aria-live="polite">
+      {label}
+    </button>
   )
 }
 
@@ -76,15 +76,8 @@ export function Contact() {
                 </span>
               </a>
             ))}
-            <div className={`slab ${styles.box}`}>
-              <span>
-                <Icon name={HOME_BASE.icon} />
-                <b>{HOME_BASE.label}</b>
-                {HOME_BASE.detail}
-              </span>
-            </div>
           </div>
-          <ContactForm />
+          <CopyEmail />
         </section>
       </div>
     </ScreenFrame>

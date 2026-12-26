@@ -77,7 +77,6 @@ sessionStorage tracks unlock and hint state so repeat visitors skip the intro.
 | Styling | CSS Modules + custom SSBU design tokens |
 | Animation | Framer Motion |
 | Routing | React Router |
-| Contact Form | Formspree |
 | Hosting | Vercel |
 | Domain | Cloudflare (athavan.gg) |
 

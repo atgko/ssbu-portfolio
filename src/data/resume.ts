@@ -77,9 +77,6 @@ export const EXPERIENCE: readonly ExperienceItem[] = [
   },
 ]
 
-/** Opened when the page loads, so visitors can see that jobs expand. */
-export const FEATURED_JOB_ID = 'td-pm'
-
 export const EDUCATION = [
   { degree: 'M.S. Information Systems', school: 'University of Utah', year: '2026' },
   { degree: 'Project Management certificate', school: 'Humber College', year: '2017' },

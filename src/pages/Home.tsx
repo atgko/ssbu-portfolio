@@ -59,7 +59,7 @@ export function Home() {
           data-current={theme === 'ssbu'}
           {...ENTER}
         >
-          <header className={styles.topBar}>
+          <header className={styles.topBar} data-carry="late">
             <span className={styles.brand}>
               Athavan <em>Elangko</em>
             </span>
@@ -74,7 +74,7 @@ export function Home() {
             <HomeMenu activeIndex={activeIndex} onActiveChange={setActiveIndex} />
           </section>
 
-          <footer className={styles.bottomBar}>
+          <footer className={styles.bottomBar} data-carry="late">
             <span className={styles.activeSection}>{active.section}</span>
             <span className={styles.tagline}>{notice ?? active.tagline}</span>
             <span className={styles.clock}>{formatTime(now)}</span>

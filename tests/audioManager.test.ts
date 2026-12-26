@@ -156,3 +156,21 @@ test('muting in the middle of a fade silences both tracks', (t) => {
   t.mock.timers.tick(2000)
   assert.equal(playing().length, 0)
 })
+
+test('tries again on the next key press when the browser refuses to start music', async () => {
+  const page = new EventTarget()
+  Object.assign(globalThis, {
+    addEventListener: page.addEventListener.bind(page),
+    removeEventListener: page.removeEventListener.bind(page),
+  })
+  const play = FakeAudio.prototype.play
+  FakeAudio.prototype.play = () => Promise.reject(new Error('NotAllowedError'))
+  const manager = new AudioManager()
+  manager.unlock()
+  await Promise.resolve()
+  assert.equal(playing().length, 0)
+
+  FakeAudio.prototype.play = play
+  page.dispatchEvent(new Event('keydown'))
+  assert.equal(playing().length, 1)
+})

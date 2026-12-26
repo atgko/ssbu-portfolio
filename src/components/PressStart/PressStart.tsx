@@ -73,11 +73,12 @@ export function PressStart({ onDone }: Props) {
   function dismiss() {
     if (dismissing) return
     audioManager.playEffect('break')
+    // Right away: some browsers only allow music during the key press or click itself
+    audioManager.unlock()
     hasBeenDismissed = true
     setDismissing(true)
     window.setTimeout(() => {
       setVisible(false)
-      audioManager.unlock()
     }, FLASH_DURATION_MS)
   }
 

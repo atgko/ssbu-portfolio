@@ -155,13 +155,24 @@ export class AudioManager {
     const next = this.track(this.theme)
     const others = [...this.tracks.values()].filter((track) => track !== next)
     if (fadeMs > 0 && next.paused) next.volume = 0
-    if (next.paused) next.play().catch(() => {})
+    if (next.paused) next.play().catch(this.retryOnInput)
     if (fadeMs > 0) {
       this.crossfade(next, others, fadeMs)
       return
     }
     next.volume = MUSIC_VOLUME
     others.forEach((track) => track.pause())
+  }
+
+  /** The browser can refuse to start music. Try again the next time the visitor does something. */
+  private retryOnInput = (): void => {
+    const retry = () => {
+      removeEventListener('pointerdown', retry, true)
+      removeEventListener('keydown', retry, true)
+      this.syncMusic()
+    }
+    addEventListener('pointerdown', retry, true)
+    addEventListener('keydown', retry, true)
   }
 
   private crossfade(next: HTMLAudioElement, others: HTMLAudioElement[], fadeMs: number): void {

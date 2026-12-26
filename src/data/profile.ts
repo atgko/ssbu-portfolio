@@ -38,12 +38,14 @@ export const STRENGTHS: readonly Strength[] = [
   },
 ]
 
+export const EMAIL = 'athavan.elangko@gmail.com'
+
 export const LINKS = [
   {
     icon: 'mail',
     label: 'Email',
-    detail: 'athavan.elangko@gmail.com',
-    href: 'mailto:athavan.elangko@gmail.com',
+    detail: EMAIL,
+    href: `mailto:${EMAIL}`,
   },
   {
     icon: 'person',
@@ -54,11 +56,8 @@ export const LINKS = [
   { icon: 'code', label: 'GitHub', detail: '@atgko', href: 'https://github.com/atgko' },
 ] as const
 
-export const HOME_BASE = { icon: 'pin', label: 'Salt Lake City', detail: 'Mountain Time' } as const
-
 export const PREFERRED_RULES = [
   { label: 'Looking for', value: 'Full-time' },
-  { label: 'Location', value: 'Salt Lake City, Chicago, Toronto, Vancouver' },
-  { label: 'Remote', value: 'Open to remote' },
-  { label: 'Relocation', value: 'Open to relocating' },
+  { label: 'Working from', value: 'Salt Lake City or remote' },
+  { label: 'Would move to', value: 'Chicago, Toronto or Vancouver' },
 ] as const
