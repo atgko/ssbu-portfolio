@@ -24,7 +24,6 @@ For Athavan to review (list updated 2026-12-26, after the redesign was built).
 ### To do
 
 - [ ] **Try the branch locally** (`feat/site-revamp`, then `npm run dev`): Projects, Resume, Contact, About, `/pull-timing`, and the phone version.
-- [ ] **Send one real message from the Contact page.** It was tested with a stand-in, so no real message was sent. The form no longer asks for a name; check that Formspree still delivers it.
 - [ ] **Read the About strengths and resume one-liners.** They come from the December 15 resume, but the wording is new.
 - [ ] **Check the public resume PDF.** It includes your phone number, as the old one did. It also lists MoMentum, which the site leaves out. Supply another version if you prefer.
 - [ ] **Decide when to publish.** Nothing is pushed. Pushing the branch should give a Vercel preview link, which is where `/pull-timing` and its link preview need checking; merging to `main` goes live.
@@ -39,6 +38,10 @@ For Athavan to review (list updated 2026-12-26, after the redesign was built).
 - [ ] **Blog page look and feel.** Projects, Resume, Contact and About now share one style; Blog still has the older dark one.
 - [ ] **Build Story page** also has the older look, and its version history stops in May 2026.
 - [ ] **Pictures for Pull-Timing and PocketBeane.** Both show a plain "P".
+
+### Mobile redesign
+
+- [ ] **Pick a mobile direction.** Three live mockups in `design/mockups/mobile.html`: A Pocket menu, B Fighter select, C Slices. Recommended: A. _Raised by Athavan, 2026-12-26: the current version feels generated and thin next to the desktop site._
 
 ### Melee mode
 
@@ -88,7 +91,9 @@ Source: "Portfolio Site Backlog: Pull-Timing article", 2026-12-22, based on the 
 
 - [x] **Projects**: all six in one grid, with plain facts. Power, level, sort and filter are gone. Chalk replaces the "Coming Soon" capstone. _Files: `Projects.tsx`, `src/data/projects.ts`._
 - [x] **Resume**: one sheet, one line per job until opened. A short Tools line was added to the mockup's layout. _Files: `Resume.tsx`, `src/data/resume.ts`._
-- [x] **Contact**: preferred rules, four boxes and a two-field form. _Files: `Contact.tsx`, `useContactForm.ts`._
+- [x] **Contact**: a large Email button, a copy-address button, LinkedIn and GitHub. No form. Rules are now Looking for, Working from and Would move to. _File: `Contact.tsx`._
+- [x] **After-images fixed** when returning to the main menu and when switching between Ultimate and Melee.
+- [x] **Music tries again** on the next key or click if the browser refuses to start it.
 - [x] **About**: new photo (#275, cropped only), and four strengths with real results in place of the self-rated stat bars. _Files: `About.tsx`, `src/data/profile.ts`._
 - [x] **Phone pages** follow the same designs. Projects are a grid now instead of a sideways carousel, and the resume download moved from Contact to Resume.
 - [x] **Melee mode rebuilt** from mockup A with the "Carry over" switch. Melee home menu, one metal frame for the inside pages in each section's color, music that fades between themes, a shorter trip back, a plain fade for reduced motion, and a message saying how to return. The article stays plain. The Melee menu is drawn once after the splash screen to make the first switch smoother. _Files: `src/theme/`, `MeleeMenu/`, `MeleeBackdrop/`, `audioManager.ts`, `screens.css`._
