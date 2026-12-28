@@ -10,7 +10,7 @@ import { SoundToggle } from '../SoundToggle/SoundToggle.tsx'
 import styles from './ScreenFrame.module.css'
 
 interface Props {
-  screen: 'about' | 'projects' | 'resume' | 'contact'
+  screen: 'about' | 'projects' | 'blog' | 'resume' | 'contact'
   title: string
   /** One line in the bottom bar, like the game's help text. */
   footer: string
