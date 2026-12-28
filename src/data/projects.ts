@@ -68,7 +68,7 @@ export const PROJECTS: readonly Project[] = [
       'Which baseball teams take their starting pitcher out sooner than everyone else? A model that compares about 47,000 starts with what the average manager would have done.',
     builtWith: 'Python, Retrosheet play-by-play data, statistical modeling',
     demoUrl: null,
-    githubUrl: 'https://github.com/atgko/pull-timing-model',
+    githubUrl: 'https://github.com/atgko/mlb-pitching-changes',
     storyPath: null,
     color: '#14507a',
     image: null,
