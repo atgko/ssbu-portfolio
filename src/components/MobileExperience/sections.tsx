@@ -118,7 +118,15 @@ function BlogSection() {
           <p className={styles.when}>
             {post.published ? formatPublished(post.published) : 'In progress'}
           </p>
-          <h2>{post.published ? <Link to={post.path}>{post.title}</Link> : post.title}</h2>
+          <h2>
+            {post.published ? (
+              <Link to={post.path} reloadDocument={post.isStatic}>
+                {post.title}
+              </Link>
+            ) : (
+              post.title
+            )}
+          </h2>
           <p>{post.summary}</p>
         </article>
       ))}

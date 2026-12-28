@@ -25,6 +25,7 @@ function PostEntry({ post }: { post: Post }) {
   return (
     <Link
       to={post.path}
+      reloadDocument={post.isStatic}
       className={`${styles.entry} ${styles.entryLink}`}
       onClick={() => audioManager.playEffect('forward')}
     >
