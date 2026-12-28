@@ -1,3 +1,5 @@
+import { BULLPEN, type Post } from './posts.ts'
+
 export type ProjectStatus = 'Finished' | 'In progress'
 
 export interface Project {
@@ -11,9 +13,13 @@ export interface Project {
   githubUrl: string | null
   /** Page on this site about how it was made. */
   storyPath: string | null
+  /** Article about what it found: a ready-made page in public/, so its link loads in full. */
+  articlePath?: string
   /** Background behind the picture, or behind the initial when there is no picture. */
   color: string
   image: string | null
+  /** For a photo someone else took. Its license needs the credit shown. */
+  photo?: Post['photo']
 }
 
 export const PROJECTS: readonly Project[] = [
@@ -65,13 +71,15 @@ export const PROJECTS: readonly Project[] = [
     role: 'Solo',
     status: 'In progress',
     description:
-      'Which baseball teams take their starting pitcher out sooner than everyone else? A model that compares about 47,000 starts with what the average manager would have done.',
+      'Which baseball teams take their starting pitcher out early or late? And do the relievers who follow get worse when the game is on the line? Two studies of all 30 MLB teams, covering about 47,000 starts and 715,000 batters faced by relievers.',
     builtWith: 'Python, Retrosheet play-by-play data, statistical modeling',
     demoUrl: null,
     githubUrl: 'https://github.com/atgko/mlb-pitching-changes',
     storyPath: null,
+    articlePath: BULLPEN.path,
     color: '#14507a',
-    image: null,
+    image: BULLPEN.photo?.src ?? null,
+    photo: BULLPEN.photo,
   },
   {
     id: 'pocketbeane',

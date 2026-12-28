@@ -37,7 +37,7 @@ For Athavan to review (list updated 2026-12-26, after the redesign was built).
 - [ ] **Score each finished page** with `/unslop-anything review` before it ships. Only its automatic scan has been run so far, and it raised nothing that needed fixing on the four redesigned pages.
 - [ ] **Blog page look and feel.** Projects, Resume, Contact and About now share one style; Blog still has the older dark one.
 - [ ] **Build Story page** also has the older look, and its version history stops in May 2026.
-- [ ] **Pictures for Pull-Timing and PocketBeane.** Both show a plain "P".
+- [ ] **Picture for PocketBeane.** It shows a plain "P".
 
 ### Blog
 

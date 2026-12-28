@@ -34,6 +34,19 @@
   object-position: left top;
 }
 
+/* Photos keep the people in view, screenshots keep their top left corner */
+.art img[data-photo] {
+  object-position: center 22%;
+}
+
+.credit {
+  font-size: 0.95rem;
+}
+
+.credit a {
+  color: inherit;
+}
+
 .art b {
   font: 700 var(--initial-size, 7.5rem) / 1 var(--ssbu-font-display);
 }
@@ -44,6 +57,12 @@
   max-height: 46vh;
   border: 6px solid var(--deep);
   border-radius: 14px 4px 14px 4px;
+}
+
+/* Leaves room for the photo credit on a short screen */
+.detail .art:has(img[data-photo]) {
+  flex-basis: 150px;
+  min-height: 150px;
 }
 
 .detail h1 {
@@ -139,7 +158,14 @@
   border: 4px solid var(--gold);
   border-radius: 0;
   color: #ffd66a;
-  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  clip-path: polygon(
+    16px 0,
+    100% 0,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    0 100%,
+    0 16px
+  );
 }
 
 :global([data-theme='melee']) .tile span {

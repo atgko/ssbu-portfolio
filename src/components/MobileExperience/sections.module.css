@@ -104,6 +104,17 @@
   object-position: left top;
 }
 
+/* Photos keep the people in view, screenshots keep their top left corner */
+.shot img[data-photo],
+.stages img[data-photo] {
+  object-position: center 22%;
+}
+
+.projects .credit {
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
 .shot b {
   font: 700 6.5rem/1 var(--ssbu-font-display);
 }
