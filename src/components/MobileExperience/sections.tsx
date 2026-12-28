@@ -118,6 +118,7 @@ function BlogSection() {
           <p className={styles.when}>
             {post.published ? formatPublished(post.published) : 'In progress'}
           </p>
+          {post.photo && <img src={post.photo.src} alt={post.photo.alt} />}
           <h2>
             {post.published ? (
               <Link to={post.path} reloadDocument={post.isStatic}>
@@ -128,6 +129,13 @@ function BlogSection() {
             )}
           </h2>
           <p>{post.summary}</p>
+          {post.photo && (
+            <p className={styles.credit}>
+              <a href={post.photo.creditUrl} target="_blank" rel="noopener noreferrer">
+                {post.photo.credit}
+              </a>
+            </p>
+          )}
         </article>
       ))}
     </div>

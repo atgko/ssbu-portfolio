@@ -224,6 +224,20 @@
   text-decoration: underline;
 }
 
+.blog article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 14px 0 16px;
+  border: 5px solid var(--deep);
+  border-radius: 14px 4px 14px 4px;
+}
+
+.blog .credit {
+  margin-top: 14px;
+  font-size: 0.95rem;
+}
+
 .when {
   color: var(--pick);
   font: 700 1.2rem/1 var(--ssbu-font-display);
