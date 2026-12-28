@@ -1,6 +1,5 @@
 {
   "rewrites": [
-    { "source": "/pull-timing", "destination": "/pull-timing/index.html" },
     { "source": "/bullpen", "destination": "/bullpen/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]

@@ -54,7 +54,7 @@ export const MENU: readonly MenuItem[] = [
     section: 'Blog',
     path: '/blog',
     tagline: 'Notes on what I build and what I find out.',
-    inside: ['Pull timing'],
+    inside: ['Blue Jays bullpen'],
     area: 'games',
     icon: 'games',
     color: '#2a78ff',

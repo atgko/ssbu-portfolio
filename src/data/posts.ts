@@ -21,18 +21,8 @@ export const BULLPEN: Post = {
   isStatic: true,
 }
 
-export const PULL_TIMING: Post = {
-  title: 'Pull timing: when should the starter come out?',
-  path: '/pull-timing',
-  type: 'Analysis',
-  topic: 'Baseball',
-  summary:
-    'I compared about 47,000 baseball starts with what the average manager would have done, to see which teams really pull their pitchers early. My own team turned out to be average.',
-  published: null,
-}
-
 /** Newest first. */
-export const POSTS: readonly Post[] = [BULLPEN, PULL_TIMING]
+export const POSTS: readonly Post[] = [BULLPEN]
 
 export function formatPublished(published: string): string {
   const [year, month] = published.split('-').map(Number)
