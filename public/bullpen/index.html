@@ -65,6 +65,30 @@ mark { padding: 0 0.3em; background: var(--pick); color: #000; }
 .bar .back:hover { background: var(--pick); color: #000; }
 .bar svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
+/* How much of the article has been read, in nine innings. app.js adds it and sets --read from 0 to 9. */
+html { scroll-padding-top: 5rem; }
+.bar { position: sticky; top: 0; z-index: 10; }
+.bar:has(.innings) { height: 60px; padding-bottom: 8px; }
+.innings { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; height: 8px; padding-top: 2px; }
+.innings i { overflow: hidden; background: #3b3b46; }
+.innings i::before { content: ''; display: block; height: 100%; background: var(--pick); transform: scaleX(clamp(0, var(--read, 0) - var(--inning), 1)); transform-origin: left; }
+.scorebug { position: absolute; left: 50%; top: 0; display: flex; align-items: center; gap: 8px; height: calc(100% - 8px); color: #fff; font-size: 1.35rem; translate: -50% 0; }
+.scorebug .half { width: 4.1rem; text-align: right; }
+.scorebug b { width: 2.6rem; color: var(--pick); }
+.scorebug .outs { display: flex; align-items: center; gap: 5px; padding-left: 14px; border-left: 2px solid #3b3b46; font: 400 1rem/1 'Exo 2', sans-serif; }
+.scorebug .outs i { width: 12px; height: 12px; border: 2px solid #8d8d9d; border-radius: 50%; }
+.scorebug .outs i:last-of-type { margin-right: 3px; }
+.scorebug .outs .is-lit { border-color: var(--pick); background: var(--pick); }
+.scorebug.is-final .half { width: auto; color: var(--pick); }
+.scorebug.is-final :is(b, .outs) { display: none; }
+@media (max-width: 760px) {
+  .bar:has(.scorebug) > a:not(.back) { display: none; }
+  .scorebug { right: 16px; left: auto; font-size: 1.2rem; translate: none; }
+  .bar:has(.innings) { height: 48px; }
+  .bar { font-size: 1.1rem; }
+  .bar .back { font-size: 1.25rem; }
+}
+
 /* Opening */
 .hero h1 { margin: 0; font-size: clamp(2.7rem, 5.6vw, 5.4rem); line-height: 0.98; text-wrap: balance; overflow-wrap: break-word; }
 .hero .byline { margin: 1.5rem 0 0; font-size: 1.125rem; }
@@ -195,7 +219,18 @@ legend { margin-bottom: 0.5rem; padding: 0; font-weight: 600; }
 .plot-ends { display: flex; justify-content: space-between; margin: 0 0 0.3rem 8.2rem; font-weight: 600; }
 .plot-axis { color: var(--soft); }
 
-.games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.play .next-part { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: clamp(2.2rem, 4vw, 3rem); border-top: 4px solid var(--blue); }
+.next-part label { display: block; margin-top: 0.6rem; }
+.your-guess { display: block; margin-top: 1rem; }
+.round { margin-bottom: 1.3rem; }
+.round-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.5rem; }
+.round h4, .round-score { margin: 0; font: 700 1.4rem/1.2 var(--display); }
+.round-score { color: var(--pick); }
+.games .is-unplayed { opacity: 0.6; }
+.play .flip { margin: 0.6rem 0 0; font-weight: 600; }
+.flip:empty { display: none; }
+.play .ending { min-height: 1.2em; margin: 1.2rem 0 0.4rem; }
+.games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
 .games li { display: flex; flex-direction: column; min-height: 7rem; margin: 0; padding: 0.5rem 0.6rem; border: 3px solid var(--grid); border-radius: 10px 3px 10px 3px; font-size: 0.9rem; line-height: 1.35; }
 .games strong { margin-top: auto; font: 700 1.25rem/1.2 var(--display); }
 .game-odds { color: var(--soft); }
@@ -294,15 +329,21 @@ footer a:hover { color: var(--pick); }
   <h3 id="replay-title">Replay the October</h3>
   <p>
     The Jays led 12 games when the starter left. Each has its own chance of being lost, taken from
-    the model. Play the month again and see how many get away.
+    the model. The other six games keep their real results. Play the month again and see how far the
+    Jays get.
   </p>
-  <ol class="games"></ol>
+  <div class="rounds"></div>
   <button type="button" class="play-one">Play one October</button>
-  <p class="tally" aria-live="polite"></p>
-  <form>
+  <div aria-live="polite">
+    <p class="ending answer"></p>
+    <p class="tally"></p>
+  </div>
+  <form class="next-part">
+    <h3>Now guess the odds</h3>
     <label for="replay-input">
-      In how many Octobers out of 10 would a team in this spot lose four or more?
-      Your guess: <output>0</output>
+      In how many Octobers out of 10 would a team in this spot lose four or more of these 12
+      games?
+      <span class="your-guess">Your guess: <output>0</output></span>
     </label>
     <input id="replay-input" type="range" min="0" max="10" step="1" value="0" />
     <p class="ends" aria-hidden="true"><span>0, never</span><span>10, always</span></p>
@@ -338,7 +379,7 @@ footer a:hover { color: var(--pick); }
 </nav>
 <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Chad_Green_and_club.png">“Chad Green and club”</a> by Johnmaxmena2, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.</p>
 </footer>
-<script type="application/json" id="article-data">{"gap": {"value": -0.5854900000000001, "low": -3.3126252126361466, "high": 2.1416452126361465}, "champions": {"champions": [{"season": 2015, "name": "Royals", "difference": -38.214304444444444, "better": true}, {"season": 2016, "name": "Cubs", "difference": -8.499136666666665, "better": true}, {"season": 2017, "name": "Astros", "difference": 21.43549888888889, "better": false}, {"season": 2018, "name": "Red Sox", "difference": 0.8961666666666682, "better": false}, {"season": 2019, "name": "Nationals", "difference": 89.92289777777778, "better": false}, {"season": 2020, "name": "Dodgers", "difference": 9.890956666666666, "better": false}, {"season": 2021, "name": "Braves", "difference": 32.38190222222222, "better": false}, {"season": 2022, "name": "Astros", "difference": -31.39760181818182, "better": true}, {"season": 2023, "name": "Rangers", "difference": 32.00563909090909, "better": false}, {"season": 2024, "name": "Dodgers", "difference": 1.1769272727272757, "better": false}, {"season": 2025, "name": "Dodgers", "difference": 35.837416363636365, "better": false}], "better": 3, "average": 13.22149, "chance_low": -14.66392, "chance_high": 15.23268, "jays_2025": {"difference": -10.70859, "low": -52.28525, "high": 33.91145}}, "games": [{"date": "2025-10-04", "opponent": "Yankees", "lead": 1, "lost": 0, "chance_lost": 0.37934}, {"date": "2025-10-05", "opponent": "Yankees", "lead": 12, "lost": 0, "chance_lost": 0.00057}, {"date": "2025-10-07", "opponent": "Yankees", "lead": 3, "lost": 1, "chance_lost": 0.39718}, {"date": "2025-10-08", "opponent": "Yankees", "lead": 1, "lost": 0, "chance_lost": 0.75295}, {"date": "2025-10-15", "opponent": "Mariners", "lead": 10, "lost": 0, "chance_lost": 0.00037}, {"date": "2025-10-16", "opponent": "Mariners", "lead": 4, "lost": 0, "chance_lost": 0.05745}, {"date": "2025-10-17", "opponent": "Mariners", "lead": 1, "lost": 1, "chance_lost": 0.23619}, {"date": "2025-10-19", "opponent": "Mariners", "lead": 4, "lost": 0, "chance_lost": 0.02026}, {"date": "2025-10-27", "opponent": "Dodgers", "lead": 2, "lost": 1, "chance_lost": 0.72405}, {"date": "2025-10-28", "opponent": "Dodgers", "lead": 1, "lost": 0, "chance_lost": 0.40372}, {"date": "2025-10-29", "opponent": "Dodgers", "lead": 5, "lost": 0, "chance_lost": 0.00831}, {"date": "2025-11-01", "opponent": "Dodgers", "lead": 2, "lost": 1, "chance_lost": 0.4639}], "replay": {"main": {"version": "main", "games": 12, "lost": 4, "expected": 3.44427, "this_many_or_more": 0.47693}, "no control": {"version": "no control", "games": 12, "lost": 4, "expected": 2.78831, "this_many_or_more": 0.28331}}, "teams": [{"team": "LAN", "name": "Dodgers", "rank": 1, "gap": 39.32568, "low": 5.450274799999995, "high": 73.2010852, "batters": 1240, "jays": false}, {"team": "SFN", "name": "Giants", "rank": 2, "gap": 33.79734, "low": 2.3619387999999972, "high": 65.23274119999999, "batters": 1219, "jays": false}, {"team": "ANA", "name": "Angels", "rank": 3, "gap": 25.82084, "low": -7.117077599999998, "high": 58.758757599999996, "batters": 1284, "jays": false}, {"team": "CHA", "name": "White Sox", "rank": 4, "gap": 21.5411, "low": -8.345274, "high": 51.427474000000004, "batters": 1313, "jays": false}, {"team": "TEX", "name": "Rangers", "rank": 5, "gap": 17.35151, "low": -14.742000399999998, "high": 49.445020400000004, "batters": 1177, "jays": false}, {"team": "PIT", "name": "Pirates", "rank": 6, "gap": 16.76221, "low": -14.827698000000002, "high": 48.352118000000004, "batters": 1304, "jays": false}, {"team": "SLN", "name": "Cardinals", "rank": 7, "gap": 12.3005, "low": -17.9523548, "high": 42.553354799999994, "batters": 1384, "jays": false}, {"team": "DET", "name": "Tigers", "rank": 8, "gap": 11.50626, "low": -22.316970000000005, "high": 45.32949, "batters": 1139, "jays": false}, {"team": "NYN", "name": "Mets", "rank": 9, "gap": 10.64201, "low": -20.6074264, "high": 41.8914464, "batters": 1240, "jays": false}, {"team": "WAS", "name": "Nationals", "rank": 10, "gap": 9.54296, "low": -20.584591999999997, "high": 39.670512, "batters": 1295, "jays": false}, {"team": "PHI", "name": "Phillies", "rank": 11, "gap": 4.80437, "low": -26.8901824, "high": 36.4989224, "batters": 1169, "jays": false}, {"team": "NYA", "name": "Yankees", "rank": 12, "gap": 3.73507, "low": -29.1301316, "high": 36.6002716, "batters": 1231, "jays": false}, {"team": "COL", "name": "Rockies", "rank": 13, "gap": 3.40208, "low": -31.7765096, "high": 38.5806696, "batters": 1071, "jays": false}, {"team": "CHN", "name": "Cubs", "rank": 14, "gap": 1.18987, "low": -36.636973600000005, "high": 39.0167136, "batters": 1102, "jays": false}, {"team": "KCA", "name": "Royals", "rank": 15, "gap": -0.71511, "low": -35.4683208, "high": 34.038100799999995, "batters": 1219, "jays": false}, {"team": "TBA", "name": "Rays", "rank": 16, "gap": -1.15765, "low": -35.288894, "high": 32.973594000000006, "batters": 1190, "jays": false}, {"team": "HOU", "name": "Astros", "rank": 17, "gap": -3.19183, "low": -36.4397412, "high": 30.056081199999998, "batters": 1207, "jays": false}, {"team": "SDN", "name": "Padres", "rank": 18, "gap": -3.24085, "low": -32.9771272, "high": 26.495427199999995, "batters": 1368, "jays": false}, {"team": "ARI", "name": "Diamondbacks", "rank": 19, "gap": -7.0001, "low": -41.80870039999999, "high": 27.808500399999996, "batters": 1205, "jays": false}, {"team": "BOS", "name": "Red Sox", "rank": 20, "gap": -7.11904, "low": -38.8321928, "high": 24.594112799999998, "batters": 1202, "jays": false}, {"team": "MIA", "name": "Marlins", "rank": 21, "gap": -7.90756, "low": -38.2627072, "high": 22.4475872, "batters": 1229, "jays": false}, {"team": "ATL", "name": "Braves", "rank": 22, "gap": -8.6002, "low": -42.1430912, "high": 24.9426912, "batters": 1104, "jays": false}, {"team": "TOR", "name": "Blue Jays", "rank": 23, "gap": -10.94111, "low": -43.4769, "high": 23.10837, "batters": 1263, "jays": true}, {"team": "SEA", "name": "Mariners", "rank": 24, "gap": -11.25972, "low": -42.381285999999996, "high": 19.861846, "batters": 1309, "jays": false}, {"team": "MIN", "name": "Twins", "rank": 25, "gap": -18.43271, "low": -51.2267048, "high": 14.3612848, "batters": 1271, "jays": false}, {"team": "MIL", "name": "Brewers", "rank": 26, "gap": -22.32666, "low": -56.5464176, "high": 11.8930976, "batters": 1189, "jays": false}, {"team": "BAL", "name": "Orioles", "rank": 27, "gap": -23.46814, "low": -53.8466504, "high": 6.9103704000000015, "batters": 1193, "jays": false}, {"team": "OAK", "name": "Athletics", "rank": 28, "gap": -27.00151, "low": -62.546384399999994, "high": 8.543364399999998, "batters": 1122, "jays": false}, {"team": "CLE", "name": "Guardians", "rank": 29, "gap": -29.03722, "low": -58.8881768, "high": 0.8137367999999974, "batters": 1280, "jays": false}, {"team": "CIN", "name": "Reds", "rank": 30, "gap": -30.47478, "low": -63.258426, "high": 2.3088659999999983, "batters": 1236, "jays": false}]}</script>
+<script type="application/json" id="article-data">{"gap": {"value": -0.5854900000000001, "low": -3.3126252126361466, "high": 2.1416452126361465}, "champions": {"champions": [{"season": 2015, "name": "Royals", "difference": -38.214304444444444, "better": true}, {"season": 2016, "name": "Cubs", "difference": -8.499136666666665, "better": true}, {"season": 2017, "name": "Astros", "difference": 21.43549888888889, "better": false}, {"season": 2018, "name": "Red Sox", "difference": 0.8961666666666682, "better": false}, {"season": 2019, "name": "Nationals", "difference": 89.92289777777778, "better": false}, {"season": 2020, "name": "Dodgers", "difference": 9.890956666666666, "better": false}, {"season": 2021, "name": "Braves", "difference": 32.38190222222222, "better": false}, {"season": 2022, "name": "Astros", "difference": -31.39760181818182, "better": true}, {"season": 2023, "name": "Rangers", "difference": 32.00563909090909, "better": false}, {"season": 2024, "name": "Dodgers", "difference": 1.1769272727272757, "better": false}, {"season": 2025, "name": "Dodgers", "difference": 35.837416363636365, "better": false}], "better": 3, "average": 13.22149, "chance_low": -14.66392, "chance_high": 15.23268, "jays_2025": {"difference": -10.70859, "low": -52.28525, "high": 33.91145}}, "games": [{"date": "2025-10-04", "opponent": "Yankees", "lead": 1, "lost": 0, "chance_lost": 0.37934}, {"date": "2025-10-05", "opponent": "Yankees", "lead": 12, "lost": 0, "chance_lost": 0.00057}, {"date": "2025-10-07", "opponent": "Yankees", "lead": 3, "lost": 1, "chance_lost": 0.39718}, {"date": "2025-10-08", "opponent": "Yankees", "lead": 1, "lost": 0, "chance_lost": 0.75295}, {"date": "2025-10-15", "opponent": "Mariners", "lead": 10, "lost": 0, "chance_lost": 0.00037}, {"date": "2025-10-16", "opponent": "Mariners", "lead": 4, "lost": 0, "chance_lost": 0.05745}, {"date": "2025-10-17", "opponent": "Mariners", "lead": 1, "lost": 1, "chance_lost": 0.23619}, {"date": "2025-10-19", "opponent": "Mariners", "lead": 4, "lost": 0, "chance_lost": 0.02026}, {"date": "2025-10-27", "opponent": "Dodgers", "lead": 2, "lost": 1, "chance_lost": 0.72405}, {"date": "2025-10-28", "opponent": "Dodgers", "lead": 1, "lost": 0, "chance_lost": 0.40372}, {"date": "2025-10-29", "opponent": "Dodgers", "lead": 5, "lost": 0, "chance_lost": 0.00831}, {"date": "2025-11-01", "opponent": "Dodgers", "lead": 2, "lost": 1, "chance_lost": 0.4639}], "replay": {"main": {"version": "main", "games": 12, "lost": 4, "expected": 3.44427, "this_many_or_more": 0.47693}, "no control": {"version": "no control", "games": 12, "lost": 4, "expected": 2.78831, "this_many_or_more": 0.28331}}, "series": [{"name": "ALDS", "needed": 3, "opponent": "Yankees", "games": [{"won": true, "led": 0}, {"won": true, "led": 1}, {"won": false, "led": 2}, {"won": true, "led": 3}]}, {"name": "ALCS", "needed": 4, "opponent": "Mariners", "games": [{"won": false, "led": null}, {"won": false, "led": null}, {"won": true, "led": 4}, {"won": true, "led": 5}, {"won": false, "led": 6}, {"won": true, "led": 7}, {"won": true, "led": null}]}, {"name": "World Series", "needed": 4, "opponent": "Dodgers", "games": [{"won": true, "led": null}, {"won": false, "led": null}, {"won": false, "led": 8}, {"won": true, "led": 9}, {"won": true, "led": 10}, {"won": false, "led": null}, {"won": false, "led": 11}]}], "teams": [{"team": "LAN", "name": "Dodgers", "rank": 1, "gap": 39.32568, "low": 5.450274799999995, "high": 73.2010852, "batters": 1240, "jays": false}, {"team": "SFN", "name": "Giants", "rank": 2, "gap": 33.79734, "low": 2.3619387999999972, "high": 65.23274119999999, "batters": 1219, "jays": false}, {"team": "ANA", "name": "Angels", "rank": 3, "gap": 25.82084, "low": -7.117077599999998, "high": 58.758757599999996, "batters": 1284, "jays": false}, {"team": "CHA", "name": "White Sox", "rank": 4, "gap": 21.5411, "low": -8.345274, "high": 51.427474000000004, "batters": 1313, "jays": false}, {"team": "TEX", "name": "Rangers", "rank": 5, "gap": 17.35151, "low": -14.742000399999998, "high": 49.445020400000004, "batters": 1177, "jays": false}, {"team": "PIT", "name": "Pirates", "rank": 6, "gap": 16.76221, "low": -14.827698000000002, "high": 48.352118000000004, "batters": 1304, "jays": false}, {"team": "SLN", "name": "Cardinals", "rank": 7, "gap": 12.3005, "low": -17.9523548, "high": 42.553354799999994, "batters": 1384, "jays": false}, {"team": "DET", "name": "Tigers", "rank": 8, "gap": 11.50626, "low": -22.316970000000005, "high": 45.32949, "batters": 1139, "jays": false}, {"team": "NYN", "name": "Mets", "rank": 9, "gap": 10.64201, "low": -20.6074264, "high": 41.8914464, "batters": 1240, "jays": false}, {"team": "WAS", "name": "Nationals", "rank": 10, "gap": 9.54296, "low": -20.584591999999997, "high": 39.670512, "batters": 1295, "jays": false}, {"team": "PHI", "name": "Phillies", "rank": 11, "gap": 4.80437, "low": -26.8901824, "high": 36.4989224, "batters": 1169, "jays": false}, {"team": "NYA", "name": "Yankees", "rank": 12, "gap": 3.73507, "low": -29.1301316, "high": 36.6002716, "batters": 1231, "jays": false}, {"team": "COL", "name": "Rockies", "rank": 13, "gap": 3.40208, "low": -31.7765096, "high": 38.5806696, "batters": 1071, "jays": false}, {"team": "CHN", "name": "Cubs", "rank": 14, "gap": 1.18987, "low": -36.636973600000005, "high": 39.0167136, "batters": 1102, "jays": false}, {"team": "KCA", "name": "Royals", "rank": 15, "gap": -0.71511, "low": -35.4683208, "high": 34.038100799999995, "batters": 1219, "jays": false}, {"team": "TBA", "name": "Rays", "rank": 16, "gap": -1.15765, "low": -35.288894, "high": 32.973594000000006, "batters": 1190, "jays": false}, {"team": "HOU", "name": "Astros", "rank": 17, "gap": -3.19183, "low": -36.4397412, "high": 30.056081199999998, "batters": 1207, "jays": false}, {"team": "SDN", "name": "Padres", "rank": 18, "gap": -3.24085, "low": -32.9771272, "high": 26.495427199999995, "batters": 1368, "jays": false}, {"team": "ARI", "name": "Diamondbacks", "rank": 19, "gap": -7.0001, "low": -41.80870039999999, "high": 27.808500399999996, "batters": 1205, "jays": false}, {"team": "BOS", "name": "Red Sox", "rank": 20, "gap": -7.11904, "low": -38.8321928, "high": 24.594112799999998, "batters": 1202, "jays": false}, {"team": "MIA", "name": "Marlins", "rank": 21, "gap": -7.90756, "low": -38.2627072, "high": 22.4475872, "batters": 1229, "jays": false}, {"team": "ATL", "name": "Braves", "rank": 22, "gap": -8.6002, "low": -42.1430912, "high": 24.9426912, "batters": 1104, "jays": false}, {"team": "TOR", "name": "Blue Jays", "rank": 23, "gap": -10.94111, "low": -43.4769, "high": 23.10837, "batters": 1263, "jays": true}, {"team": "SEA", "name": "Mariners", "rank": 24, "gap": -11.25972, "low": -42.381285999999996, "high": 19.861846, "batters": 1309, "jays": false}, {"team": "MIN", "name": "Twins", "rank": 25, "gap": -18.43271, "low": -51.2267048, "high": 14.3612848, "batters": 1271, "jays": false}, {"team": "MIL", "name": "Brewers", "rank": 26, "gap": -22.32666, "low": -56.5464176, "high": 11.8930976, "batters": 1189, "jays": false}, {"team": "BAL", "name": "Orioles", "rank": 27, "gap": -23.46814, "low": -53.8466504, "high": 6.9103704000000015, "batters": 1193, "jays": false}, {"team": "OAK", "name": "Athletics", "rank": 28, "gap": -27.00151, "low": -62.546384399999994, "high": 8.543364399999998, "batters": 1122, "jays": false}, {"team": "CLE", "name": "Guardians", "rank": 29, "gap": -29.03722, "low": -58.8881768, "high": 0.8137367999999974, "batters": 1280, "jays": false}, {"team": "CIN", "name": "Reds", "rank": 30, "gap": -30.47478, "low": -63.258426, "high": 2.3088659999999983, "batters": 1236, "jays": false}]}</script>
 <script>
 /* The article's interactives. Plain JavaScript, no libraries, and nothing is sent anywhere.
    Every number comes from the exported data in the page. */
@@ -347,6 +388,9 @@ footer a:hover { color: var(--pick); }
 
   const DATA = JSON.parse(document.getElementById('article-data').textContent)
   const OCTOBERS = 1000
+  const INNINGS = 9
+  const BREAK_SHARE = 0.2 // of each half inning, spent changing sides
+  const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th']
   const STEP_MS = 160
   const TALL = 130 // pixels, the tallest histogram bar
   const wantsLessMotion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -551,11 +595,11 @@ footer a:hover { color: var(--pick); }
   const countLost = (october) => october.filter(Boolean).length
 
   function replay(root) {
-    const list = root.querySelector('.games')
+    const rounds = DATA.series.map((series) => roundRow(root.querySelector('.rounds'), series))
     const playOne = root.querySelector('.play-one')
     const form = root.querySelector('form')
     const input = showValue(form)
-    const results = DATA.games.map((game) => {
+    const results = DATA.games.map((game, place) => {
       const item = make('li')
       const result = make('strong', '', '')
       item.append(
@@ -563,12 +607,12 @@ footer a:hover { color: var(--pick); }
         make('span', 'game-odds', `Led by ${game.lead}. Chance of losing: ${percent(game.chance_lost)}`),
         result,
       )
-      list.append(item)
+      rounds.find(({ series }) => series.games.some(({ led }) => led === place)).list.append(item)
       return { item, result }
     })
     playOne.addEventListener('click', () => {
       if (isLocked(playOne)) return
-      showOctober(root, playOne, results)
+      showOctober(root, playOne, results, rounds)
     })
     form.addEventListener('submit', (event) => {
       event.preventDefault()
@@ -581,13 +625,74 @@ footer a:hover { color: var(--pick); }
     })
   }
 
-  async function showOctober(root, button, results) {
+  function roundRow(root, series) {
+    const row = make('section', 'round')
+    const score = make('span', 'round-score')
+    const title = make('h4', '', `${series.name}, ${series.opponent}`)
+    const list = make('ol', 'games')
+    const top = make('div', 'round-top')
+    top.append(title, score)
+    const flip = make('p', 'flip', '')
+    row.append(top, list, flip)
+    root.append(row)
+    return { series, score, list, flip }
+  }
+
+  /**
+   * One round in order, stopping once a team has the wins it needs. A replay can tie the ALDS 2-2,
+   * but the real one had no Game 5, so the model has no chance for it: a coin flip decides.
+   */
+  function playRound({ name, opponent, needed, games }, october, isHeads) {
+    let [won, lost] = [0, 0]
+    const unplayed = []
+    for (const { led, won: reallyWon } of games) {
+      if (Math.max(won, lost) === needed) {
+        if (led !== null) unplayed.push(led)
+      } else if (led === null ? reallyWon : !october[led]) won += 1
+      else lost += 1
+    }
+    const isFlipped = Math.max(won, lost) < needed
+    if (isFlipped && isHeads) won += 1
+    else if (isFlipped) lost += 1
+    return { name, opponent, won, lost, unplayed, isFlipped, isWon: won === needed }
+  }
+
+  /** How far the Jays get. Only the games they led can change. */
+  function playRounds(october, isHeads) {
+    const rounds = []
+    let ending = ''
+    for (const series of DATA.series) {
+      const round = playRound(series, october, isHeads)
+      if (ending) {
+        const all = series.games.map(({ led }) => led).filter((led) => led !== null)
+        rounds.push({ words: 'Not reached', unplayed: all })
+        continue
+      }
+      const score = `${Math.max(round.won, round.lost)}-${Math.min(round.won, round.lost)}`
+      const flip = round.isFlipped ? `Game 5, by coin flip: ${round.isWon ? '✓ Won' : '✕ Lost'}. The real series ended in four, so the model has no chance for it.` : ''
+      rounds.push({ words: `${round.isWon ? 'Won' : 'Lost'} ${score}`, unplayed: round.unplayed, flip })
+      if (!round.isWon) ending = `The ${round.opponent} knock the Jays out in the ${round.name}.`
+    }
+    if (rounds.at(-1).words.startsWith('Lost')) ending = `The Jays lose the World Series ${rounds.at(-1).words.slice(5)}.`
+    return {
+      rounds,
+      ending: ending || `The Jays win the World Series ${rounds.at(-1).words.slice(4)}!`,
+      isShort: rounds.some(({ unplayed }) => unplayed.length),
+    }
+  }
+
+  async function showOctober(root, button, results, rounds) {
     const tally = root.querySelector('.tally')
     const october = playOctober()
     button.setAttribute('aria-disabled', 'true')
+    const ending = root.querySelector('.ending')
+    const story = playRounds(october, Math.random() < 0.5)
     tally.textContent = ''
+    ending.textContent = ''
+    for (const { score, flip } of rounds) score.textContent = flip.textContent = ''
     for (const { item, result } of results) {
       delete item.dataset.result
+      item.classList.remove('is-unplayed')
       result.textContent = ''
     }
     for (const [place, { item, result }] of results.entries()) {
@@ -595,7 +700,13 @@ footer a:hover { color: var(--pick); }
       item.dataset.result = october[place] ? 'lost' : 'won'
       result.textContent = october[place] ? '✕ Lost' : '✓ Won'
     }
-    tally.textContent = `This October: ${countLost(october)} of ${october.length} lost. The Jays lost ${DATA.replay.main.lost}.`
+    story.rounds.forEach(({ words, unplayed, flip = '' }, n) => {
+      rounds[n].score.textContent = words
+      rounds[n].flip.textContent = flip
+      unplayed.forEach((place) => results[place].item.classList.add('is-unplayed'))
+    })
+    ending.textContent = story.ending
+    tally.textContent = `This October: ${countLost(october)} of ${october.length} lost from ahead. In real life, the Jays lost ${DATA.replay.main.lost}, and the World Series in seven.${story.isShort ? ' Faded games would not have been played, but still count here.' : ''}`
     button.setAttribute('aria-disabled', 'false')
     button.textContent = 'Play another October'
     report('replay', 'played-one')
@@ -632,6 +743,62 @@ footer a:hover { color: var(--pick); }
     return wrap
   }
 
+  /**
+   * Where the game would be. Each half inning has none, one and two outs, then a short break with
+   * all three lit while the sides change: 'Mid 5th' after the top, 'End 5th' after the bottom.
+   */
+  function gameClock(share) {
+    if (share >= 1) return { half: 'Final', place: '', outs: 3 }
+    const halves = share * INNINGS * 2
+    const half = Math.floor(halves)
+    const isTop = half % 2 === 0
+    const isLast = half === INNINGS * 2 - 1
+    const outs = Math.min(3, Math.floor(((halves - half) / (1 - BREAK_SHARE)) * 3))
+    const words = outs === 3 && !isLast ? ['Mid', 'End'] : ['Top', 'Bottom']
+    return { half: words[isTop ? 0 : 1], place: ORDINALS[Math.floor(half / 2)], outs }
+  }
+
+  function scorebug() {
+    const bug = make('div', 'scorebug')
+    bug.setAttribute('aria-hidden', 'true')
+    const [half, place] = [make('span', 'half'), make('b')]
+    const outs = make('span', 'outs')
+    const lights = [1, 2, 3].map(() => make('i'))
+    outs.append(...lights, 'outs')
+    bug.append(half, place, outs)
+    const show = (share) => {
+      const clock = gameClock(share)
+      half.textContent = clock.half
+      place.textContent = clock.place
+      bug.classList.toggle('is-final', share >= 1)
+      lights.forEach((light, n) => light.classList.toggle('is-lit', n < clock.outs))
+    }
+    return { bug, show }
+  }
+
+  /** Reading progress as a ball game: the scorebug, and nine innings filling along the top bar. */
+  function readingProgress(bar, article) {
+    const innings = make('div', 'innings')
+    innings.setAttribute('aria-hidden', 'true')
+    for (let n = 0; n < INNINGS; n += 1) {
+      const inning = make('i')
+      inning.style.setProperty('--inning', n)
+      innings.append(inning)
+    }
+    const { bug, show } = scorebug()
+    bar.append(bug, innings)
+    const update = () => {
+      const end = article.getBoundingClientRect().bottom + window.scrollY - window.innerHeight
+      const share = Math.min(1, Math.max(0, window.scrollY / Math.max(1, end)))
+      show(share)
+      innings.style.setProperty('--read', (share * INNINGS).toFixed(3))
+    }
+    window.addEventListener('scroll', update, { passive: true })
+    new ResizeObserver(update).observe(article)
+    window.addEventListener('resize', update)
+    update()
+  }
+
   /** Chart 3: point at, tap, or step through teams with the arrow keys. */
   function teamChart(figure) {
     const area = figure.querySelector('.drawings')
@@ -666,6 +833,7 @@ footer a:hover { color: var(--pick); }
   const PIECES = { 'guess-gap': guessGap, champions, replay }
   document.querySelectorAll('[data-interactive]').forEach((root) => PIECES[root.dataset.interactive](root))
   document.querySelectorAll('[data-chart="chart-3-all-teams"]').forEach(teamChart)
+  readingProgress(document.querySelector('.bar'), document.querySelector('article'))
 })()
 </script>
 </body>
