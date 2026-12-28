@@ -39,6 +39,10 @@ For Athavan to review (list updated 2026-12-26, after the redesign was built).
 - [ ] **Build Story page** also has the older look, and its version history stops in May 2026.
 - [ ] **Pictures for Pull-Timing and PocketBeane.** Both show a plain "P".
 
+### Blog
+
+- [ ] **Blog page with more than one article.** Waits until a second article is written. The newest keeps the big opening (photo, title, yellow button), made slightly shorter so the list below shows. Older articles go under it, newest first, each with a small photo, title, date and one-line summary. Today every article gets its own full-screen panel. The phone version already lists them newest first, so it can probably stay as it is. _Done when: two or more articles look right on desktop, in Melee mode and on a phone, and one article looks the same as before. Files: `src/pages/Blog.tsx`, `src/pages/Blog.module.css`, `src/data/posts.ts`. Source: 2026-12-28._
+
 ### Mobile
 
 - [ ] **Try it on a real phone.** Checked at five sizes in Chrome only. On an iPhone, look at the edges of the screen and the back swipe.
