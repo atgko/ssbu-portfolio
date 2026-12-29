@@ -29,7 +29,7 @@ export const PROJECTS: readonly Project[] = [
     role: 'Product lead',
     status: 'Finished',
     description:
-      'Tell it what kind of weekend you want. It checks trails, weather and light, then gives you one plan instead of twenty options.',
+      'Tell it what kind of weekend you want. It checks trails, weather and light, then gives you one plan instead of twenty options. This is an MVP: the planner works, but sign-in, the Explore and My Adventures pages, and the paid plan aren’t built yet.',
     builtWith: 'Conversational AI, live weather, trail data',
     demoUrl: 'https://wayfound-chi.vercel.app/',
     githubUrl: 'https://github.com/atgko/wayfound',
