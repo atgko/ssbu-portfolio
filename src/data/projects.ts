@@ -69,7 +69,7 @@ export const PROJECTS: readonly Project[] = [
     id: 'pull-timing',
     name: 'Pull-Timing',
     role: 'Solo',
-    status: 'In progress',
+    status: 'Finished',
     description:
       'Which baseball teams take their starting pitcher out early or late? And do the relievers who follow get worse when the game is on the line? Two studies of all 30 MLB teams, covering about 47,000 starts and 715,000 batters faced by relievers.',
     builtWith: 'Python, Retrosheet play-by-play data, statistical modeling',
