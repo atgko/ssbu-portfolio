@@ -52,7 +52,7 @@ function AboutSection() {
 
 function Picture({ project }: { project: Project }) {
   return project.image ? (
-    <img src={project.image} alt="" />
+    <img src={project.image} alt="" data-photo={project.photo ? '' : undefined} />
   ) : (
     <b aria-hidden="true">{project.name[0]}</b>
   )
@@ -79,6 +79,11 @@ function ProjectsSection() {
               Open {project.name}
             </a>
           )}
+          {project.articlePath && (
+            <a className="btn" href={project.articlePath}>
+              Read the article
+            </a>
+          )}
           {project.githubUrl && (
             <a
               className="btn btnAlt"
@@ -90,6 +95,13 @@ function ProjectsSection() {
             </a>
           )}
         </div>
+        {project.photo && (
+          <p className={styles.credit}>
+            <a href={project.photo.creditUrl} target="_blank" rel="noopener noreferrer">
+              {project.photo.credit}
+            </a>
+          </p>
+        )}
       </div>
       <div className={styles.stages} role="group" aria-label="All projects">
         {PROJECTS.map((p) => (

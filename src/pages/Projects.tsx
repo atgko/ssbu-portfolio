@@ -8,7 +8,11 @@ import styles from './Projects.module.css'
 function Art({ project }: { project: Project }) {
   return (
     <div className={styles.art} style={{ background: project.color }}>
-      {project.image ? <img src={project.image} alt="" /> : <b aria-hidden="true">{project.name[0]}</b>}
+      {project.image ? (
+        <img src={project.image} alt="" data-photo={project.photo ? '' : undefined} />
+      ) : (
+        <b aria-hidden="true">{project.name[0]}</b>
+      )}
     </div>
   )
 }
@@ -21,13 +25,27 @@ function ProjectLinks({ project }: { project: Project }) {
           Open {project.name}
         </a>
       )}
+      {project.articlePath && (
+        <a className="btn" href={project.articlePath}>
+          Read the article
+        </a>
+      )}
       {project.storyPath && (
-        <Link className="btn" to={project.storyPath} onClick={() => audioManager.playEffect('forward')}>
+        <Link
+          className="btn"
+          to={project.storyPath}
+          onClick={() => audioManager.playEffect('forward')}
+        >
           Read how it was built
         </Link>
       )}
       {project.githubUrl && (
-        <a className="btn btnAlt" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+        <a
+          className="btn btnAlt"
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           See the code
         </a>
       )}
@@ -57,6 +75,13 @@ export function Projects() {
             </div>
           </dl>
           <ProjectLinks project={project} />
+          {project.photo && (
+            <p className={styles.credit}>
+              <a href={project.photo.creditUrl} target="_blank" rel="noopener noreferrer">
+                {project.photo.credit}
+              </a>
+            </p>
+          )}
         </section>
         <div className={styles.grid} role="group" aria-label="All projects">
           {PROJECTS.map((p, i) => (
